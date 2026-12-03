@@ -1,0 +1,6 @@
+{
+  "name": "AETERNA AI",
+  "description": "AETERNA AI - Eternal Intelligence by Munazza Roohi. Built once, remembered forever.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

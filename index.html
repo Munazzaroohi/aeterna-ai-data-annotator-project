@@ -1,0 +1,3308 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AETERNA AI - Eternal Intelligence by Munazza Roohi</title>
+  <meta name="description" content="AETERNA AI - Eternal Intelligence by Munazza Roohi. Built once, remembered forever. 10 live AI tools, 9+ projects, FAQ, EMMA AI support, and work dashboard." />
+  <meta property="og:title" content="AETERNA AI - Eternal Intelligence by Munazza Roohi" />
+  <meta property="og:description" content="Aeterna means Eternal. Built once, remembered forever. Explore AETERNA AI by Munazza Roohi." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    :root {
+      --bg-page: #ffffff;
+      --bg-surface: #f7f7f8;
+      --bg-sidebar: #f9f9fa;
+      --bg-card: #ffffff;
+      --bg-subtle: #f3f4f6;
+      --text-heading: #111827;
+      --text-body: #4b5563;
+      --text-muted: #6b7280;
+      --border-color: #e5e7eb;
+      --teal: #10a37f;
+      --teal-hover: #0e8c6d;
+      --teal-soft: #e6f4f1;
+      --teal-text: #0b6e55;
+      --blue-soft: #e8f0fe;
+      --blue-text: #1d4ed8;
+      --gemini-grad: linear-gradient(135deg, #4285f4 0%, #9b72cb 50%, #d96570 100%);
+      --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.08);
+      --shadow-md: 0 8px 24px rgba(17, 24, 39, 0.08);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    body.dark-mode {
+      --bg-page: #1e1e20;
+      --bg-surface: #252529;
+      --bg-sidebar: #222226;
+      --bg-card: #2a2a2e;
+      --bg-subtle: #323237;
+      --text-heading: #ececec;
+      --text-body: #d1d5db;
+      --text-muted: #a0a0a0;
+      --border-color: #3a3a3e;
+      --teal-soft: rgba(16, 163, 127, 0.18);
+      --teal-text: #6ee7b7;
+      --blue-soft: rgba(66, 133, 244, 0.18);
+      --blue-text: #93c5fd;
+      --shadow-card: 0 1px 4px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.36);
+      --danger-soft: rgba(220, 38, 38, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-body);
+      font-size: 15px;
+      line-height: 1.6;
+      overflow-x: hidden;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    h1, h2, h3, h4 {
+      color: var(--text-heading);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      transition: color 0.3s ease;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .gemini-text {
+      background: var(--gemini-grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    section {
+      padding: 56px 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      transition: transform 0.55s var(--ease-out), opacity 0.55s var(--ease-out);
+    }
+    .js-reveal-ready .reveal:not(.is-visible) {
+      opacity: 0;
+      transform: translate3d(0, 16px, 0);
+    }
+    .js-reveal-ready .reveal.is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    /* High-Tech 3s AI Intro Overlay (Dark Neural Net Allowed Here Only) */
+    .intro-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+      color: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      transition: opacity 0.45s ease;
+      overflow: hidden;
+    }
+    .intro-overlay.fade-out {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .intro-neural-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.35;
+      pointer-events: none;
+    }
+    .intro-skip-btn {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      padding: 8px 16px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      z-index: 2;
+    }
+    .intro-skip-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+    .intro-center {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 440px;
+      width: 100%;
+    }
+    .intro-logo-badge {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 18px;
+      border-radius: 16px;
+      background: var(--gemini-grad);
+      color: #ffffff;
+      font-size: 26px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 32px rgba(66, 133, 244, 0.35);
+    }
+    .intro-typing {
+      font-size: 18px;
+      font-weight: 600;
+      color: #e2e8f0;
+      min-height: 28px;
+      margin-bottom: 18px;
+    }
+    .intro-progress-wrap {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .intro-progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #10a37f, #4285f4, #9b72cb);
+      transition: width 0.08s linear;
+    }
+    .intro-pct {
+      font-size: 13px;
+      color: #94a3b8;
+    }
+    .intro-footer-note {
+      position: absolute;
+      bottom: 24px;
+      font-size: 13px;
+      color: #cbd5e1;
+      z-index: 2;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 40px;
+      padding: 9px 18px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
+      transition: transform 0.18s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+    .btn:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible,
+    select:focus-visible {
+      outline: 2px solid var(--teal);
+      outline-offset: 2px;
+    }
+    .btn-primary {
+      background-color: var(--teal);
+      color: #ffffff;
+    }
+    .btn-primary:hover {
+      background-color: var(--teal-hover);
+    }
+    .btn-secondary {
+      background-color: var(--bg-card);
+      color: var(--text-heading);
+      border-color: var(--border-color);
+      box-shadow: var(--shadow-card);
+    }
+    .btn-secondary:hover {
+      background-color: var(--bg-surface);
+    }
+    .btn-gemini {
+      background: var(--gemini-grad);
+      color: #ffffff;
+    }
+    .btn-danger {
+      background-color: var(--danger);
+      color: #ffffff;
+    }
+    .btn-sm {
+      min-height: 34px;
+      padding: 6px 12px;
+      font-size: 13px;
+    }
+
+    /* Inputs */
+    .input-ctrl,
+    .textarea-ctrl,
+    .select-ctrl {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-card);
+      color: var(--text-heading);
+      font-family: inherit;
+      font-size: 14px;
+      transition: border-color 0.2s ease, background-color 0.3s ease;
+    }
+    .input-ctrl:focus,
+    .textarea-ctrl:focus,
+    .select-ctrl:focus {
+      border-color: var(--teal);
+    }
+    .textarea-ctrl {
+      min-height: 76px;
+      resize: vertical;
+    }
+    .field-group { margin-bottom: 12px; }
+    .field-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-heading);
+      margin-bottom: 5px;
+    }
+    .error-text {
+      color: var(--danger);
+      font-size: 13px;
+      font-weight: 600;
+      margin-top: 6px;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .badge-teal { background: var(--teal-soft); color: var(--teal-text); }
+    .badge-blue { background: var(--blue-soft); color: var(--blue-text); }
+    .badge-grey { background: var(--bg-subtle); color: var(--text-body); border: 1px solid var(--border-color); }
+    .badge-red { background: var(--danger-soft); color: var(--danger); }
+    .badge-gemini { background: var(--gemini-grad); color: #ffffff; }
+
+    /* Sign Up / Sign In Gate */
+    .auth-gate {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 20px;
+      background-color: var(--bg-surface);
+    }
+    .auth-card-grid {
+      width: 100%;
+      max-width: 960px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      overflow: hidden;
+    }
+    .auth-left {
+      padding: 36px;
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .auth-bullets {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .auth-bullets li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--text-heading);
+      font-weight: 500;
+    }
+    .auth-right {
+      padding: 36px;
+    }
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 4px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+    .auth-tab-btn {
+      padding: 8px;
+      border-radius: 7px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .auth-tab-btn.active {
+      background: var(--bg-card);
+      color: var(--text-heading);
+      box-shadow: var(--shadow-card);
+    }
+
+    /* Top Bar (Clean ChatGPT + Gemini Minimal Style) */
+    .status-strip {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-color);
+      padding: 6px 0;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .status-strip-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .mini-pills-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .mini-grey-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      color: var(--text-body);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border-color);
+      transition: background-color 0.3s ease;
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 60px;
+      padding: 8px 0;
+    }
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .brand-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--gemini-grad);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .brand-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-heading);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-body);
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .nav-links a:hover { color: var(--teal); }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .user-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-heading);
+    }
+    .user-avatar {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--teal);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Trial Progress Bar Under Top Bar */
+    .trial-progress-bar {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-color);
+      padding: 8px 0;
+      font-size: 13px;
+    }
+    .trial-bar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .trial-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .trial-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--teal);
+      transition: background-color 0.25s ease;
+    }
+    .trial-dot.used {
+      background: var(--border-color);
+    }
+
+    /* Red Lock Banner */
+    .lock-banner {
+      background: var(--danger-soft);
+      border-bottom: 1px solid rgba(220, 38, 38, 0.3);
+      padding: 12px 0;
+      display: none;
+    }
+    .lock-banner.open { display: block; }
+    .lock-banner-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--danger);
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    /* Cards & Surfaces */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: 24px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.3s ease, border-color 0.3s ease;
+      position: relative;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    /* Locked State Overlay */
+    .lockable-wrapper {
+      position: relative;
+    }
+    .app-locked .lockable-target {
+      position: relative;
+      pointer-events: auto;
+    }
+    .app-locked .lock-overlay {
+      display: flex;
+    }
+    .lock-overlay {
+      display: none;
+      position: absolute;
+      inset: 0;
+      z-index: 15;
+      background: rgba(243, 244, 246, 0.86);
+      backdrop-filter: blur(3px);
+      border-radius: var(--radius-lg);
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-align: center;
+      padding: 20px;
+      cursor: pointer;
+    }
+    body.dark-mode .lock-overlay {
+      background: rgba(30, 30, 32, 0.86);
+    }
+    .app-locked .home-blur-preview {
+      filter: blur(2.5px);
+      user-select: none;
+    }
+
+    /* Hero */
+    .hero { padding: 56px 0 44px; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .hero-title {
+      font-size: clamp(26px, 3.2vw, 32px);
+      line-height: 1.2;
+      margin: 10px 0 12px;
+    }
+    .hero-sub {
+      font-size: 16px;
+      color: var(--text-body);
+      margin-bottom: 18px;
+      max-width: 60ch;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 28px;
+    }
+    .stat-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+    .stat-val { font-size: 24px; font-weight: 700; color: var(--text-heading); }
+    .stat-lbl { font-size: 13px; color: var(--text-muted); }
+
+    /* Grids */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+
+    .section-head { margin-bottom: 24px; }
+    .section-title { font-size: clamp(22px, 2.5vw, 28px); margin-bottom: 6px; }
+    .section-subtitle { color: var(--text-muted); font-size: 15px; }
+
+    /* About & Profile Photo */
+    .about-top { display: flex; gap: 20px; align-items: flex-start; margin-bottom: 20px; }
+    .avatar-circle {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: var(--gemini-grad);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .about-photo-wrap {
+      position: relative;
+      width: 88px;
+      height: 88px;
+      flex-shrink: 0;
+    }
+    .about-photo-img {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: top center;
+      border: 2px solid var(--border-color);
+      box-shadow: var(--shadow-card);
+      display: block;
+    }
+    .about-photo-m-badge {
+      position: absolute;
+      right: -2px;
+      bottom: -2px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--gemini-grad);
+      color: #ffffff;
+      border: 2px solid var(--bg-card);
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-profile-head {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+    .hero-portrait-img {
+      width: 88px;
+      height: 88px;
+      border-radius: 14px;
+      object-fit: cover;
+      object-position: top center;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-card);
+      flex-shrink: 0;
+    }
+    .auth-portrait-img {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: top center;
+      border: 1px solid var(--border-color);
+      flex-shrink: 0;
+    }
+
+    /* Carousels */
+    .carousel-controls { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .carousel-viewport { overflow: hidden; border-radius: var(--radius-md); }
+    .carousel-track { display: flex; transition: transform 0.4s var(--ease-out); }
+    .project-slide {
+      min-width: 100%;
+      padding: 26px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .carousel-dots { display: flex; justify-content: center; gap: 8px; margin-top: 14px; }
+    .dot-btn {
+      width: 9px; height: 9px; border-radius: 999px; border: none;
+      background: var(--border-color); cursor: pointer;
+    }
+    .dot-btn.active { background: var(--teal); transform: scale(1.25); }
+
+    .tools-scroll-wrap { display: flex; gap: 14px; overflow-x: auto; padding: 6px 2px 12px; }
+    .tool-preview-card {
+      min-width: 230px; max-width: 230px; background: var(--bg-card);
+      border: 1px solid var(--border-color); border-radius: var(--radius-md);
+      padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    }
+
+    /* Filters & Tabs */
+    .filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; align-items: center; }
+    .filter-btn, .tab-btn {
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-body);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .filter-btn.active, .tab-btn.active {
+      background: var(--teal);
+      color: #ffffff;
+      border-color: var(--teal);
+    }
+
+    .tabs-bar {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px;
+      padding: 10px; background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: var(--radius-md);
+    }
+
+    .tool-card.hidden-tool { display: none; }
+    .tools-grid.single-mode { grid-template-columns: 1fr; max-width: 820px; margin: 0 auto; }
+
+    .output-box {
+      margin-top: 12px;
+      padding: 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      font-size: 14px;
+    }
+
+    .progress-track {
+      width: 100%; height: 8px; border-radius: 999px;
+      background: var(--bg-subtle); overflow: hidden;
+    }
+    .progress-fill { height: 100%; border-radius: 999px; transition: width 0.3s ease; }
+    .fill-teal { background: var(--teal); }
+    .fill-blue { background: #4285f4; }
+    .fill-red { background: #dc2626; }
+
+    /* Tables */
+    .table-scroll { width: 100%; overflow-x: auto; border: 1px solid var(--border-color); border-radius: var(--radius-md); }
+    table { width: 100%; border-collapse: collapse; min-width: 680px; background: var(--bg-card); }
+    th, td {
+      padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--border-color);
+      font-size: 13.5px; color: var(--text-body);
+    }
+    th { background: var(--bg-surface); color: var(--text-heading); font-weight: 600; white-space: nowrap; }
+    tbody tr.today-highlight { background: var(--teal-soft); }
+
+    /* Inline forms */
+    .inline-form {
+      background: var(--bg-surface); border: 1px solid var(--border-color);
+      border-radius: var(--radius-md); padding: 16px; margin-bottom: 16px; display: none;
+    }
+    .inline-form.open { display: block; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 12px; }
+
+    /* FAQ */
+    .faq-item {
+      background: var(--bg-card); border: 1px solid var(--border-color);
+      border-radius: var(--radius-md); margin-bottom: 10px; overflow: hidden;
+    }
+    .faq-question-btn {
+      width: 100%; background: transparent; border: none; color: var(--text-heading);
+      padding: 16px 18px; text-align: left; font-size: 15px; font-weight: 600;
+      font-family: inherit; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .faq-answer { max-height: 0; overflow: hidden; padding: 0 18px; color: var(--text-body); transition: max-height 0.25s ease, padding 0.25s ease; }
+    .faq-item.open .faq-answer { max-height: 200px; padding: 0 18px 16px; }
+    .faq-item.open .faq-arrow { transform: rotate(180deg); }
+
+    /* Pricing Cards */
+    .pricing-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .pricing-card.popular {
+      border: 2px solid var(--teal);
+    }
+    .pricing-price { font-size: 28px; font-weight: 700; color: var(--text-heading); }
+    .pricing-list { list-style: none; display: grid; gap: 8px; font-size: 13.5px; }
+    .pricing-list li { display: flex; align-items: center; gap: 8px; }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(17, 24, 39, 0.52);
+      backdrop-filter: blur(4px); z-index: 250; display: none;
+      align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%; max-width: 920px; max-height: 92vh; overflow-y: auto;
+      background: var(--bg-card); border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg); padding: 28px; position: relative;
+      box-shadow: var(--shadow-md);
+    }
+    .modal-card.narrow { max-width: 520px; }
+    .modal-close-x {
+      position: absolute; top: 14px; right: 14px; width: 34px; height: 34px;
+      border-radius: 8px; border: 1px solid var(--border-color);
+      background: var(--bg-surface); color: var(--text-heading); font-size: 18px; cursor: pointer;
+    }
+
+    /* EMMA AI Chat Widget */
+    .emma-fab {
+      position: fixed; bottom: 20px; right: 20px; z-index: 190;
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 11px 18px; border-radius: 999px;
+      background: var(--bg-card); color: var(--text-heading);
+      border: 1px solid var(--border-color);
+      font-weight: 600; font-size: 14px; cursor: pointer;
+      box-shadow: var(--shadow-md); font-family: inherit;
+    }
+    .teal-dot {
+      width: 9px; height: 9px; border-radius: 50%; background: var(--teal);
+    }
+    .emma-chat-window {
+      position: fixed; bottom: 76px; right: 20px; width: 370px; max-width: calc(100vw - 24px);
+      height: 500px; max-height: calc(100vh - 100px);
+      background: var(--bg-card); border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg); box-shadow: var(--shadow-md);
+      z-index: 195; display: none; flex-direction: column; overflow: hidden;
+    }
+    .emma-chat-window.open { display: flex; }
+    .emma-header {
+      padding: 12px 16px; border-bottom: 1px solid var(--border-color);
+      background: var(--bg-surface); display: flex; justify-content: space-between; align-items: center;
+    }
+    .emma-avatar {
+      width: 34px; height: 34px; border-radius: 50%; background: var(--gemini-grad);
+      color: #ffffff; font-weight: 700; display: flex; align-items: center; justify-content: center;
+    }
+    .emma-messages {
+      flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px;
+      background: var(--bg-page);
+    }
+    .chat-msg { max-width: 84%; padding: 9px 13px; border-radius: 12px; font-size: 13.5px; }
+    .chat-msg.emma { align-self: flex-start; background: var(--bg-surface); border: 1px solid var(--border-color); color: var(--text-heading); }
+    .chat-msg.user { align-self: flex-end; background: var(--teal); color: #ffffff; }
+    .chat-time { display: block; font-size: 11px; opacity: 0.72; margin-top: 3px; }
+    .emma-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 12px; border-top: 1px solid var(--border-color); background: var(--bg-surface); }
+    .chip-btn {
+      padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border-color);
+      background: var(--bg-card); color: var(--text-body); font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .emma-input-row { display: flex; gap: 6px; padding: 10px 12px; border-top: 1px solid var(--border-color); background: var(--bg-card); }
+    .emma-icon-btn {
+      width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--border-color);
+      background: var(--bg-surface); color: var(--text-heading); cursor: pointer; flex-shrink: 0;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--bg-subtle);
+      color: var(--text-body);
+      text-align: center;
+      padding: 28px 20px 84px;
+      font-size: 13.5px;
+      border-top: 1px solid var(--border-color);
+    }
+    .footer-links {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin: 10px 0;
+    }
+    .footer-links button {
+      background: transparent; border: none; color: var(--text-heading);
+      font-weight: 600; font-size: 13px; cursor: pointer; text-decoration: underline; font-family: inherit;
+    }
+
+    /* Toast */
+    .toast-msg {
+      position: fixed; top: 80px; right: 20px; z-index: 400;
+      background: var(--bg-card); color: var(--text-heading);
+      border: 1px solid var(--border-color); box-shadow: var(--shadow-md);
+      padding: 10px 16px; border-radius: 10px; font-size: 13.5px; font-weight: 600; display: none;
+    }
+    .toast-msg.show { display: block; }
+
+    @media (max-width: 960px) {
+      .hero-grid, .auth-card-grid, .grid-3, .grid-4, .stats-grid { grid-template-columns: 1fr; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .auth-left { border-right: none; border-bottom: 1px solid var(--border-color); }
+      .about-top { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <!-- 1. HIGH-TECH 3-SECOND AI INTRO -->
+  <div class="intro-overlay" id="introOverlay">
+    <svg class="intro-neural-svg" viewBox="0 0 800 600" preserveAspectRatio="none" aria-hidden="true">
+      <g stroke="#38bdf8" stroke-width="1" opacity="0.4">
+        <line x1="80" y1="120" x2="320" y2="260" />
+        <line x1="320" y1="260" x2="620" y2="150" />
+        <line x1="160" y1="450" x2="400" y2="310" />
+        <line x1="400" y1="310" x2="700" y2="440" />
+        <line x1="320" y1="260" x2="400" y2="310" />
+      </g>
+      <g fill="#10a37f">
+        <circle cx="80" cy="120" r="4" /><circle cx="320" cy="260" r="5" />
+        <circle cx="620" cy="150" r="4" /><circle cx="160" cy="450" r="4" />
+        <circle cx="400" cy="310" r="5" /><circle cx="700" cy="440" r="4" />
+      </g>
+    </svg>
+    <button type="button" class="intro-skip-btn" onclick="finishIntro()">Skip Intro</button>
+    <div class="intro-center">
+      <div class="intro-logo-badge">A</div>
+      <div class="intro-typing" id="introTypingText">Initializing AETERNA AI...</div>
+      <div class="intro-progress-wrap">
+        <div class="intro-progress-fill" id="introProgressFill"></div>
+      </div>
+      <div class="intro-pct tabular" id="introPctText">0%</div>
+    </div>
+    <div class="intro-footer-note">Eternal Intelligence by Munazza Roohi</div>
+  </div>
+
+  <!-- 2. SIGN UP / SIGN IN GATE -->
+  <div class="auth-gate hidden" id="authGate">
+    <div class="auth-card-grid">
+      <div class="auth-left">
+        <div>
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:20px;">
+            <div class="brand-mark">
+              <span class="brand-icon">A</span>
+              <span class="brand-name gemini-text">AETERNA AI</span>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="toggleTheme()" aria-label="Toggle Light or Dark Theme">
+              <span class="theme-label">Theme</span>
+            </button>
+          </div>
+          <div style="display:flex; align-items:center; gap:12px; margin-bottom:10px;">
+            <img src="/assets/aistudio/IMG-20261203-WA3413_3a4303e7.jpg" alt="Munazza Roohi" class="auth-portrait-img" onerror="this.style.display='none'" />
+            <h1 style="font-size:24px; margin:0;">Eternal Intelligence by Munazza Roohi</h1>
+          </div>
+          <p style="font-size:14px; color:var(--text-muted);">Calm, reliable AI Agents, Voice AI architecture, and transparent project workflows.</p>
+          <ul class="auth-bullets">
+            <li><span class="badge badge-teal">01</span> 10 Offline Live AI Tools &amp; Evaluations</li>
+            <li><span class="badge badge-blue">02</span> 9+ Production Projects &amp; Work Dashboard</li>
+            <li><span class="badge badge-teal">03</span> 3 Free Trials Included · Instant EMMA AI Care</li>
+          </ul>
+        </div>
+        <div class="mini-grey-pill tabular" id="authClockPill">Loading IST...</div>
+      </div>
+
+      <div class="auth-right">
+        <div class="auth-tabs">
+          <button type="button" class="auth-tab-btn active" id="tabSignInBtn" onclick="switchAuthTab('signin')">Sign In</button>
+          <button type="button" class="auth-tab-btn" id="tabSignUpBtn" onclick="switchAuthTab('signup')">Sign Up</button>
+        </div>
+
+        <!-- Sign In Form -->
+        <div id="signInForm">
+          <div class="field-group">
+            <label class="field-label" for="siEmail">Email</label>
+            <input id="siEmail" class="input-ctrl" type="email" value="demo@aeterna.ai" placeholder="you@example.com" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="siPass">Password</label>
+            <input id="siPass" class="input-ctrl" type="password" value="123456" placeholder="Minimum 6 characters" />
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; font-size:13px;">
+            <label style="display:flex; align-items:center; gap:6px; cursor:pointer;">
+              <input type="checkbox" id="siRemember" checked /> Remember Me
+            </label>
+            <button type="button" onclick="handleForgotPassword()" style="background:none; border:none; color:var(--teal); font-weight:600; cursor:pointer; font-family:inherit;">Forgot Password?</button>
+          </div>
+          <div id="siError" class="error-text" style="margin-bottom:10px;"></div>
+          <button type="button" class="btn btn-primary" style="width:100%; margin-bottom:10px;" onclick="handleSignIn()">Sign In</button>
+          <button type="button" class="btn btn-secondary" style="width:100%; margin-bottom:10px;" onclick="handleGoogleLogin()">Continue with Google (Demo)</button>
+          <button type="button" class="btn btn-secondary btn-sm" style="width:100%;" onclick="handleRestoreAccess()">Already Paid? Restore Access</button>
+          <p style="font-size:12px; color:var(--text-muted); margin-top:10px;">Demo Account: <strong>demo@aeterna.ai</strong> / <strong>123456</strong></p>
+        </div>
+
+        <!-- Sign Up Form -->
+        <div id="signUpForm" class="hidden">
+          <div class="field-group">
+            <label class="field-label" for="suName">Full Name</label>
+            <input id="suName" class="input-ctrl" type="text" placeholder="Your full name" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="suEmail">Email</label>
+            <input id="suEmail" class="input-ctrl" type="email" placeholder="you@company.com" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="suPass">Password</label>
+            <input id="suPass" class="input-ctrl" type="password" placeholder="Min 6 characters" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="suConfirm">Confirm Password</label>
+            <input id="suConfirm" class="input-ctrl" type="password" placeholder="Confirm password" />
+          </div>
+          <div id="suError" class="error-text" style="margin-bottom:10px;"></div>
+          <button type="button" class="btn btn-primary" style="width:100%; margin-bottom:10px;" onclick="handleSignUp()">Create Free Account</button>
+          <button type="button" class="btn btn-secondary" style="width:100%;" onclick="handleGoogleLogin()">Continue with Google (Demo)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. MAIN APPLICATION SHELL (Opens After Login) -->
+  <div id="appShell" class="hidden">
+    <!-- Minimal Grey Status Strip -->
+    <div class="status-strip">
+      <div class="container status-strip-inner">
+        <span>EMMA AI is online</span>
+        <div class="mini-pills-row">
+          <span class="mini-grey-pill tabular" id="liveClockBar">Loading IST...</span>
+          <span class="mini-grey-pill" id="streakBadge">Day 1 Streak</span>
+          <span class="mini-grey-pill tabular">AI Score: <span id="navScoreNum">0</span></span>
+          <span class="mini-grey-pill tabular">Session: <span id="sessionTimeLabel">0m</span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Top Navbar -->
+    <header class="navbar">
+      <div class="container nav-inner">
+        <a href="#top" class="brand-mark">
+          <span class="brand-icon">A</span>
+          <span class="brand-name gemini-text">AETERNA AI</span>
+        </a>
+        <nav class="nav-links" aria-label="Primary Navigation">
+          <a href="#about">About</a>
+          <a href="#all-projects">Projects</a>
+          <a href="#tools">10 AI Tools</a>
+          <a href="#dashboard">Dashboard</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+        <div class="nav-right">
+          <span class="badge badge-teal" id="trialNavPill">Free Trials Left: 3</span>
+          <span class="badge badge-teal hidden" id="proNavBadge">PRO - PREMIUM</span>
+          <div class="user-chip" id="userNavChip">
+            <span class="user-avatar" id="navUserAvatar">U</span>
+            <span id="navUserName">User</span>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="themeToggleBtn" onclick="toggleTheme()" aria-label="Toggle Light or Dark Theme">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+            <span class="theme-label">Dark</span>
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="handleLogout()">Logout</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 3 Free Trials Progress Bar -->
+    <div class="trial-progress-bar" id="trialProgressBar">
+      <div class="container trial-bar-inner">
+        <div style="display:flex; align-items:center; gap:12px;">
+          <strong style="color:var(--text-heading);">3 Free Trials</strong>
+          <div class="trial-dots" id="trialDotsWrap">
+            <span class="trial-dot" id="tdot1"></span>
+            <span class="trial-dot" id="tdot2"></span>
+            <span class="trial-dot" id="tdot3"></span>
+          </div>
+          <span id="trialDotText" style="color:var(--text-muted);">3 remaining</span>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" onclick="openPaywallModal()">Upgrade to PRO</button>
+      </div>
+    </div>
+
+    <!-- Red Lock Banner (Visible After 3 Trials Exhausted) -->
+    <div class="lock-banner" id="lockBanner">
+      <div class="container lock-banner-inner">
+        <span>Your Free Trials Are Finished - Upgrade to Continue</span>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button type="button" class="btn btn-danger btn-sm" onclick="openPaywallModal()">View Plans</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="openEmmaChat()">Need Help?</button>
+        </div>
+      </div>
+    </div>
+
+    <main id="top">
+      <!-- Hero Section (Blurred preview when locked) -->
+      <section class="hero">
+        <div class="container home-blur-preview">
+          <div class="hero-grid">
+            <div>
+              <div class="badge badge-blue" id="heroGreeting">Good Morning · AETERNA AI</div>
+              <h1 class="hero-title">Hello, I'm <span class="gemini-text">AETERNA AI</span> — I Do Perfect Work. Try It Live Below.</h1>
+              <p class="hero-sub">Eternal Intelligence by Munazza Roohi · Full Stack Developer, Voice AI &amp; Multi-Agent Systems Architect.</p>
+              <p style="font-size:14px; color:var(--text-muted); margin-bottom:18px;">Aeterna means Eternal. Built once, remembered forever. 10 Real AI Tools built for AI Agents, Voice AI &amp; Full Stack Work.</p>
+              <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:18px;">
+                <button type="button" class="btn btn-primary" onclick="openEmmaChat()">Start Chatting</button>
+                <a href="#all-projects" class="btn btn-secondary">View Work</a>
+                <a href="https://www.linkedin.com/in/munazza-r-380b182b4" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">LinkedIn</a>
+                <a href="https://github.com/MunazzaRoohiMohammadGhazanfer" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub</a>
+              </div>
+              <div class="card" style="padding:14px 16px;">
+                <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:600; margin-bottom:6px;">
+                  <span>Your AI Score: <span class="tabular" id="heroScoreVal">0</span></span>
+                  <span id="heroLevelLabel">Level: Rising Star</span>
+                </div>
+                <div class="progress-track"><div class="progress-fill fill-teal" id="heroLevelBar" style="width:10%;"></div></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="hero-profile-head">
+                <img src="/assets/aistudio/IMG-20261203-WA3413_3a4303e7.jpg" alt="Munazza Roohi" class="hero-portrait-img" onerror="this.style.display='none'" />
+                <div>
+                  <span class="badge badge-teal" style="margin-bottom:6px;">Munazza Roohi</span>
+                  <h2 style="font-size:18px; line-height:1.3;">Full Stack Developer | AI Agents &amp; Voice AI Architect</h2>
+                </div>
+              </div>
+              <p style="font-size:14px; margin-bottom:14px;">4+ Voice Agents · 9+ Live AI Apps · 26 AI Agents in MailMind OS · Sub-second latency systems.</p>
+              <div class="grid-2" style="gap:10px;">
+                <div class="stat-card">
+                  <div class="stat-val">Sub-Second</div>
+                  <div class="stat-lbl">Voice AI Latency</div>
+                </div>
+                <div class="stat-card">
+                  <div class="stat-val">US Zones</div>
+                  <div class="stat-lbl">Remote &amp; Async Ready</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="stats-grid reveal">
+            <div class="stat-card"><div class="stat-val tabular" data-target="10" data-suffix="">10</div><div class="stat-lbl">Live Tools</div></div>
+            <div class="stat-card"><div class="stat-val tabular" data-target="4" data-suffix="+">4+</div><div class="stat-lbl">Voice Agents</div></div>
+            <div class="stat-card"><div class="stat-val tabular" data-target="9" data-suffix="+">9+</div><div class="stat-lbl">Live AI Apps</div></div>
+            <div class="stat-card"><div class="stat-val tabular" data-target="26" data-suffix="">26</div><div class="stat-lbl">AI Agents in MailMind OS</div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- About Section -->
+      <section id="about" class="reveal">
+        <div class="container">
+          <div class="card">
+            <div class="about-top">
+              <div class="about-photo-wrap">
+                <img src="/assets/aistudio/IMG-20261203-WA3413_3a4303e7.jpg" alt="Munazza Roohi" class="about-photo-img" onerror="this.style.display='none'; document.getElementById('aboutFallbackM').style.display='flex';" />
+                <div class="avatar-circle" id="aboutFallbackM" style="display:none; width:88px; height:88px;">M</div>
+                <span class="about-photo-m-badge" aria-hidden="true">M</span>
+              </div>
+              <div>
+                <h2 style="font-size:20px; margin-bottom:8px;">Full Stack Developer | AI Agents &amp; Voice AI Architect | 4+ Voice Agents, 9+ Live AI Apps</h2>
+                <p style="margin-bottom:10px;">
+                  Hi, I'm Munazza Roohi from Maharashtra, India. Full Stack Developer and AI Agents Architect building production voice agents, multi-agent systems and AI OS - MailMind OS (26 Agents), AEGIS AI, SoulFriend AI. Ex-Software Engineer at BlitzSoftwares. I work Remote - US Time Zones. I prefer async work and text chat interview.
+                </p>
+                <span class="badge badge-blue">Munazza Roohi | Full Stack Developer &amp; Voice AI Architect | Author - Lena J. Hart | Maharashtra, India</span>
+              </div>
+            </div>
+            <div class="grid-2">
+              <a href="https://www.linkedin.com/in/munazza-r-380b182b4" target="_blank" rel="noopener noreferrer" class="card" style="text-decoration:none; display:flex; justify-content:space-between; align-items:center;">
+                <div><strong style="color:var(--text-heading);">LinkedIn Profile</strong><div style="font-size:13px; color:var(--text-muted);">Connect for Remote Full Stack &amp; AI roles</div></div>
+                <span class="btn btn-primary btn-sm">Open LinkedIn</span>
+              </a>
+              <a href="https://github.com/MunazzaRoohiMohammadGhazanfer" target="_blank" rel="noopener noreferrer" class="card" style="text-decoration:none; display:flex; justify-content:space-between; align-items:center;">
+                <div><strong style="color:var(--text-heading);">GitHub Portfolio</strong><div style="font-size:13px; color:var(--text-muted);">Explore MailMind OS, AEGIS AI &amp; 9+ Apps</div></div>
+                <span class="btn btn-secondary btn-sm">Open GitHub</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Projects Carousel -->
+      <section id="projects" class="reveal">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="section-title">Featured AETERNA AI Systems</h2>
+            <p class="section-subtitle">Auto-sliding showcase of flagship AI Operating Systems, Voice AI Agents, and Creative Work.</p>
+          </div>
+          <div class="card">
+            <div class="carousel-controls">
+              <span class="badge badge-grey" id="projectSlideCounter">Slide 1 of 5</span>
+              <div style="display:flex; gap:8px;">
+                <button type="button" class="btn btn-secondary btn-sm" id="projPrevBtn" aria-label="Previous slide">&#8592;</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="projNextBtn" aria-label="Next slide">&#8594;</button>
+              </div>
+            </div>
+            <div class="carousel-viewport" id="projectsViewport">
+              <div class="carousel-track" id="projectsTrack">
+                <div class="project-slide">
+                  <div>
+                    <span class="badge badge-blue" style="margin-bottom:8px;">Coming Soon</span>
+                    <h3>MailMind OS</h3>
+                    <p>26 AI Agents — AI Email Operating System engineered for autonomous inbox intelligence.</p>
+                  </div>
+                  <a href="https://github.com/MunazzaRoohiMohammadGhazanfer" target="_blank" rel="noopener noreferrer" class="btn btn-primary">View on GitHub</a>
+                </div>
+                <div class="project-slide">
+                  <div>
+                    <span class="badge badge-blue" style="margin-bottom:8px;">In Progress</span>
+                    <h3>AEGIS AI</h3>
+                    <p>Multi-Agent System — Production Ready autonomous orchestration and task verification.</p>
+                  </div>
+                  <a href="https://github.com/MunazzaRoohiMohammadGhazanfer" target="_blank" rel="noopener noreferrer" class="btn btn-primary">View on GitHub</a>
+                </div>
+                <div class="project-slide">
+                  <div>
+                    <span class="badge badge-teal" style="margin-bottom:8px;">Live</span>
+                    <h3>SoulFriend AI</h3>
+                    <p>Voice AI Companion — Sub-Second Latency empathetic conversational architecture.</p>
+                  </div>
+                  <a href="https://github.com/MunazzaRoohiMohammadGhazanfer" target="_blank" rel="noopener noreferrer" class="btn btn-primary">View on GitHub</a>
+                </div>
+                <div class="project-slide">
+                  <div>
+                    <span class="badge badge-teal" style="margin-bottom:8px;">Live</span>
+                    <h3>WanderLuxe AI</h3>
+                    <p>AI Travel App — Intelligent itinerary design and personalized trip planning.</p>
+                  </div>
+                  <a href="https://github.com/MunazzaRoohiMohammadGhazanfer" target="_blank" rel="noopener noreferrer" class="btn btn-primary">View on GitHub</a>
+                </div>
+                <div class="project-slide">
+                  <div>
+                    <span class="badge badge-teal" style="margin-bottom:8px;">Live</span>
+                    <h3>Lena J. Hart</h3>
+                    <p>Author — Contemporary Romance &amp; Thriller storytelling paired with AI workflows.</p>
+                  </div>
+                  <a href="https://github.com/MunazzaRoohiMohammadGhazanfer" target="_blank" rel="noopener noreferrer" class="btn btn-primary">View on GitHub</a>
+                </div>
+              </div>
+            </div>
+            <div class="carousel-dots" id="projectDots"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- My Complete Projects (All 9 Cards - Lockable after 3 trials) -->
+      <section id="all-projects" class="reveal">
+        <div class="container lockable-wrapper">
+          <div class="section-head">
+            <h2 class="section-title">My Complete Projects - All Live &amp; In Progress</h2>
+            <p class="section-subtitle">9+ Projects - AI Agents, AI Apps, Fintech, Creative Studio &amp; Author Work</p>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; margin-bottom:20px;">
+            <div class="filter-row" id="projectCategoryFilters" style="margin-bottom:0;">
+              <button type="button" class="filter-btn active" onclick="filterAllProjects('All', this)">All</button>
+              <button type="button" class="filter-btn" onclick="filterAllProjects('AI Agents', this)">AI Agents</button>
+              <button type="button" class="filter-btn" onclick="filterAllProjects('AI Apps', this)">AI Apps</button>
+              <button type="button" class="filter-btn" onclick="filterAllProjects('Fintech', this)">Fintech</button>
+              <button type="button" class="filter-btn" onclick="filterAllProjects('Creative', this)">Creative</button>
+              <button type="button" class="filter-btn" onclick="filterAllProjects('Author', this)">Author</button>
+            </div>
+            <div style="min-width:240px; flex:1; max-width:320px;">
+              <input id="projectSearchInput" class="input-ctrl" type="text" placeholder="Search by Project Name..." oninput="renderCompleteProjects()" />
+            </div>
+          </div>
+          <div class="lockable-target">
+            <div class="grid-3" id="completeProjectsGrid"></div>
+            <div class="lock-overlay" onclick="openPaywallModal()">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <strong>Projects Locked - Upgrade to Unlock</strong>
+              <span class="btn btn-primary btn-sm">View Plans</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Live Proof & My Journey -->
+      <section id="proof" class="reveal">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="section-title">Live Proof - Not Just Words</h2>
+            <p class="section-subtitle">Real Apps. Real Agents. Live on GitHub.</p>
+          </div>
+          <div class="grid-4" style="margin-bottom:40px;">
+            <div class="card">
+              <span class="badge badge-teal" style="margin-bottom:8px;">Live</span>
+              <h3 style="font-size:17px; margin-bottom:6px;">9+ Live AI Apps</h3>
+              <p style="font-size:13.5px; margin-bottom:12px;">Deployed full-stack AI applications on GitHub.</p>
+              <a href="https://github.com/MunazzaRoohiMohammadGhazanfer" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">View on GitHub</a>
+            </div>
+            <div class="card">
+              <span class="badge badge-blue" style="margin-bottom:8px;">Production Ready</span>
+              <h3 style="font-size:17px; margin-bottom:6px;">4+ Production Voice Agents</h3>
+              <p style="font-size:13.5px; margin-bottom:12px;">Sub-second Latency conversational pipelines.</p>
+              <span class="badge badge-teal">Sub-second Latency</span>
+            </div>
+            <div class="card">
+              <span class="badge badge-blue" style="margin-bottom:8px;">Flagship Project</span>
+              <h3 style="font-size:17px; margin-bottom:6px;">MailMind OS - 26 AI Agents</h3>
+              <p style="font-size:13.5px; margin-bottom:12px;">AI Email Operating System architecture.</p>
+              <span class="badge badge-grey">26 Autonomous Agents</span>
+            </div>
+            <div class="card">
+              <span class="badge badge-teal" style="margin-bottom:8px;">Multi-Agent System</span>
+              <h3 style="font-size:17px; margin-bottom:6px;">AEGIS AI + SoulFriend AI</h3>
+              <p style="font-size:13.5px; margin-bottom:12px;">Resilient multi-agent reasoning &amp; Voice AI.</p>
+              <span class="badge badge-blue">Active Development</span>
+            </div>
+          </div>
+
+          <div class="section-head">
+            <h2 class="section-title">My Journey — From Code to AI Agents to Author</h2>
+          </div>
+          <div class="grid-3">
+            <div class="card"><span class="badge badge-grey" style="margin-bottom:8px;">01</span><h3 style="font-size:16px; margin-bottom:6px;">Ex-Software Engineer at BlitzSoftwares</h3><p style="font-size:13.5px;">Built production apps, learned Full Stack engineering.</p></div>
+            <div class="card"><span class="badge badge-teal" style="margin-bottom:8px;">02</span><h3 style="font-size:16px; margin-bottom:6px;">Founder &amp; AI Automation Consultant</h3><p style="font-size:13.5px;">Building Voice AI Agents, Multi-Agent Systems, AI OS.</p></div>
+            <div class="card"><span class="badge badge-blue" style="margin-bottom:8px;">03</span><h3 style="font-size:16px; margin-bottom:6px;">Author - Lena J. Hart</h3><p style="font-size:13.5px;">Contemporary Romance &amp; Thriller Author — Storytelling + AI.</p></div>
+          </div>
+          <div class="card" style="margin-top:16px; text-align:center; font-weight:600; color:var(--text-heading);">
+            "I don't just build demos. I build production systems that work."
+          </div>
+        </div>
+      </section>
+
+      <!-- 10 LIVE AI TOOLS + TOOLS CAROUSEL + LIVE DEMO -->
+      <section id="tools" class="reveal">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="section-title">10 Live AI Tools &amp; Interactive Demo</h2>
+            <p class="section-subtitle">Each tool interaction counts as 1 free trial until PRO is unlocked. All tools run locally offline.</p>
+          </div>
+
+          <div class="card" style="margin-bottom:24px;">
+            <div class="carousel-controls">
+              <strong>Quick Tool Navigator</strong>
+              <div style="display:flex; gap:8px;">
+                <button type="button" class="btn btn-secondary btn-sm" id="toolsScrollLeft">&#8592;</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="toolsScrollRight">&#8594;</button>
+              </div>
+            </div>
+            <div class="tools-scroll-wrap" id="toolsCarouselTrack"></div>
+          </div>
+
+          <!-- Live Demo Card -->
+          <div class="card lockable-target" style="margin-bottom:24px;">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+              <div>
+                <span class="badge badge-gemini" style="margin-bottom:6px;">Live Demo</span>
+                <h3 style="font-size:18px;">AETERNA Multi-Agent Voice Simulator</h3>
+                <p style="font-size:13.5px;">Test an end-to-end agent triage simulation offline.</p>
+              </div>
+              <button type="button" class="btn btn-primary" onclick="runWithTrial(runLiveDemo)">Run Live Demo</button>
+            </div>
+            <div class="output-box" id="liveDemoOutput">Click "Run Live Demo" to simulate MailMind OS 26-agent triage.</div>
+            <div class="lock-overlay" onclick="openPaywallModal()">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <strong>Locked - Upgrade to Unlock</strong>
+            </div>
+          </div>
+
+          <div class="tabs-bar" id="toolsTabBar" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="all">All 10 Tools</button>
+            <button type="button" class="tab-btn" data-tab="tool1">1. Chatbot Judge</button>
+            <button type="button" class="tab-btn" data-tab="tool2">2. Text Annotator</button>
+            <button type="button" class="tab-btn" data-tab="tool3">3. Transcript Fixer</button>
+            <button type="button" class="tab-btn" data-tab="tool4">4. Sentiment &amp; Toxicity</button>
+            <button type="button" class="tab-btn" data-tab="tool5">5. Summarizer</button>
+            <button type="button" class="tab-btn" data-tab="tool6">6. Grammar Fixer</button>
+            <button type="button" class="tab-btn" data-tab="tool7">7. Hinglish Translator</button>
+            <button type="button" class="tab-btn" data-tab="tool8">8. Proposal Writer</button>
+            <button type="button" class="tab-btn" data-tab="tool9">9. Quality Checker</button>
+            <button type="button" class="tab-btn" data-tab="tool10">10. Interview Shield</button>
+          </div>
+
+          <div class="grid-2 tools-grid" id="toolsGrid">
+            <article class="card tool-card lockable-target" id="tool1">
+              <div style="display:flex; justify-content:space-between; margin-bottom:10px;"><h3>1. Chatbot Judge</h3><span class="badge badge-blue">Eval</span></div>
+              <div class="field-group"><label class="field-label" for="t1Question">Question</label><input id="t1Question" class="input-ctrl" type="text" value="I am stressed about my missed flight and need help." /></div>
+              <div class="field-group"><label class="field-label" for="t1ReplyA">Reply A</label><textarea id="t1ReplyA" class="textarea-ctrl">I am sorry you missed your flight. Take a deep breath, I understand how stressful this is. Let us make a step by step plan to help you rebook.</textarea></div>
+              <div class="field-group"><label class="field-label" for="t1ReplyB">Reply B</label><textarea id="t1ReplyB" class="textarea-ctrl">Just book another ticket, whatever works for you.</textarea></div>
+              <button type="button" class="btn btn-primary" onclick="runWithTrial(runTool1)">Judge Replies</button>
+              <div class="output-box" id="t1Output"></div>
+              <div class="lock-overlay" onclick="openPaywallModal()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><strong>Locked - Upgrade to Unlock</strong></div>
+            </article>
+
+            <article class="card tool-card lockable-target" id="tool2">
+              <div style="display:flex; justify-content:space-between; margin-bottom:10px;"><h3>2. Text Annotator</h3><span class="badge badge-blue">NLP Tags</span></div>
+              <div class="field-group"><label class="field-label" for="t2Input">Input Text</label><textarea id="t2Input" class="textarea-ctrl">Mujhe kal Mumbai ke liye train ticket book karni hai, thanks for great support!</textarea></div>
+              <button type="button" class="btn btn-primary" onclick="runWithTrial(runTool2)">Annotate Text</button>
+              <div class="output-box" id="t2Output"></div>
+              <div class="lock-overlay" onclick="openPaywallModal()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><strong>Locked - Upgrade to Unlock</strong></div>
+            </article>
+
+            <article class="card tool-card lockable-target" id="tool3">
+              <div style="display:flex; justify-content:space-between; margin-bottom:10px;"><h3>3. Transcript Fixer</h3><span class="badge badge-blue">Voice AI</span></div>
+              <div class="field-group"><label class="field-label" for="t3Input">Messy Transcript</label><textarea id="t3Input" class="textarea-ctrl">mera naam munazza hai mai maharashtra se hu</textarea></div>
+              <button type="button" class="btn btn-primary" onclick="runWithTrial(runTool3)">Fix Transcript</button>
+              <div class="output-box" id="t3Output"></div>
+              <div class="lock-overlay" onclick="openPaywallModal()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><strong>Locked - Upgrade to Unlock</strong></div>
+            </article>
+
+            <article class="card tool-card lockable-target" id="tool4">
+              <div style="display:flex; justify-content:space-between; margin-bottom:10px;"><h3>4. Sentiment &amp; Toxicity Checker</h3><span class="badge badge-blue">Safety</span></div>
+              <div class="field-group"><label class="field-label" for="t4Input">Input Text</label><textarea id="t4Input" class="textarea-ctrl">Great job on the Voice AI Agent demo, thanks for the fast delivery!</textarea></div>
+              <button type="button" class="btn btn-primary" onclick="runWithTrial(runTool4)">Check Safety &amp; Sentiment</button>
+              <div class="output-box" id="t4Output"></div>
+              <div class="lock-overlay" onclick="openPaywallModal()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><strong>Locked - Upgrade to Unlock</strong></div>
+            </article>
+
+            <article class="card tool-card lockable-target" id="tool5">
+              <div style="display:flex; justify-content:space-between; margin-bottom:10px;"><h3>5. Summarizer</h3><span class="badge badge-blue">Condense</span></div>
+              <div class="field-group"><label class="field-label" for="t5Input">Long Paragraph</label><textarea id="t5Input" class="textarea-ctrl">MailMind OS is an AI Email Operating System powered by 26 specialized AI agents. It automates inbox triage, smart drafting, and follow-up tracking in real time. Built by Munazza Roohi, it integrates cleanly with remote US team workflows. Every module is designed for reliable production execution.</textarea></div>
+              <button type="button" class="btn btn-primary" onclick="runWithTrial(runTool5)">Summarize Paragraph</button>
+              <div class="output-box" id="t5Output"></div>
+              <div class="lock-overlay" onclick="openPaywallModal()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><strong>Locked - Upgrade to Unlock</strong></div>
+            </article>
+
+            <article class="card tool-card lockable-target" id="tool6">
+              <div style="display:flex; justify-content:space-between; margin-bottom:10px;"><h3>6. Grammar Fixer</h3><span class="badge badge-blue">Polish</span></div>
+              <div class="field-group"><label class="field-label" for="t6Input">Input Text</label><textarea id="t6Input" class="textarea-ctrl">hello  i am munazza.i build voice ai agents and  multi-agent systems.</textarea></div>
+              <button type="button" class="btn btn-primary" onclick="runWithTrial(runTool6)">Fix Grammar</button>
+              <div class="output-box" id="t6Output"></div>
+              <div class="lock-overlay" onclick="openPaywallModal()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><strong>Locked - Upgrade to Unlock</strong></div>
+            </article>
+
+            <article class="card tool-card lockable-target" id="tool7">
+              <div style="display:flex; justify-content:space-between; margin-bottom:10px;"><h3>7. Hinglish to English Translator</h3><span class="badge badge-blue">Translate</span></div>
+              <div class="field-group"><label class="field-label" for="t7Input">Hinglish Input</label><textarea id="t7Input" class="textarea-ctrl">mujhe kal train book karni hai aur refund kaise milega</textarea></div>
+              <button type="button" class="btn btn-primary" onclick="runWithTrial(runTool7)">Translate to English</button>
+              <div class="output-box" id="t7Output"></div>
+              <div class="lock-overlay" onclick="openPaywallModal()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><strong>Locked - Upgrade to Unlock</strong></div>
+            </article>
+
+            <article class="card tool-card lockable-target" id="tool8">
+              <div style="display:flex; justify-content:space-between; margin-bottom:10px;"><h3>8. Proposal Writer</h3><span class="badge badge-teal">Client Ready</span></div>
+              <div class="field-group"><label class="field-label" for="t8Title">Job Title</label><input id="t8Title" class="input-ctrl" type="text" value="Full Stack &amp; Voice AI Agent Engineer" /></div>
+              <div class="field-group"><label class="field-label" for="t8Desc">Job Description</label><textarea id="t8Desc" class="textarea-ctrl">Looking for an experienced engineer to build production Voice AI Agents and multi-agent workflows remotely.</textarea></div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-primary" onclick="runWithTrial(runTool8)">Generate Proposal</button>
+                <button type="button" class="btn btn-secondary" onclick="runWithTrial(copyProposal)">Copy Proposal</button>
+              </div>
+              <div class="output-box" id="t8Output"></div>
+              <div class="lock-overlay" onclick="openPaywallModal()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><strong>Locked - Upgrade to Unlock</strong></div>
+            </article>
+
+            <article class="card tool-card lockable-target" id="tool9">
+              <div style="display:flex; justify-content:space-between; margin-bottom:10px;"><h3>9. Quality Checker</h3><span class="badge badge-blue">QA Score</span></div>
+              <div class="field-group"><label class="field-label" for="t9Input">Paste Work</label><textarea id="t9Input" class="textarea-ctrl">Our multi-agent Voice AI architecture delivers sub-second response times and clean error handling.</textarea></div>
+              <button type="button" class="btn btn-primary" onclick="runWithTrial(runTool9)">Check Quality Score</button>
+              <div class="output-box" id="t9Output"></div>
+              <div class="lock-overlay" onclick="openPaywallModal()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><strong>Locked - Upgrade to Unlock</strong></div>
+            </article>
+
+            <article class="card tool-card lockable-target" id="tool10">
+              <div style="display:flex; justify-content:space-between; margin-bottom:10px;"><h3>10. Interview Shield</h3><span class="badge badge-teal">5 Q&amp;A</span></div>
+              <div style="display:grid; gap:8px; font-size:13.5px;">
+                <div class="output-box" style="margin-top:0;"><strong>Q1: Sub-second latency in Voice AI?</strong><p>Streaming audio chunks, concise prompts, fast VAD turn-detection, and parallel TTS.</p></div>
+                <div class="output-box" style="margin-top:0;"><strong>Q2: MailMind OS 26 AI Agents?</strong><p>Scoped specialist agents coordinated via deterministic state handoffs.</p></div>
+                <div class="output-box" style="margin-top:0;"><strong>Q3: AI safety &amp; reliability?</strong><p>Toxicity/sentiment checks, fallback paths, and automated judge scoring.</p></div>
+                <div class="output-box" style="margin-top:0;"><strong>Q4: Full Stack workflow?</strong><p>Modular frontend, resilient APIs, strict error handling, transparent milestones.</p></div>
+                <div class="output-box" style="margin-top:0;"><strong>Q5: Remote US collaboration?</strong><p>Async-first docs, US overlap hours, text chat interviews, 10-min trial tasks.</p></div>
+              </div>
+              <div class="output-box">
+                <p style="font-weight:600; margin-bottom:8px;">"I am open to text chat interview and a 10-min trial task to show my quality."</p>
+                <button type="button" class="btn btn-primary btn-sm" onclick="runWithTrial(copyInterviewLine)">Copy Intro Line</button>
+              </div>
+              <div class="lock-overlay" onclick="openPaywallModal()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><strong>Locked - Upgrade to Unlock</strong></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- WORK DASHBOARD (Lockable after 3 trials) -->
+      <section id="dashboard" class="reveal">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="section-title">AETERNA AI Work Dashboard - Calendar, Meetings &amp; Deadlines</h2>
+            <p class="section-subtitle">Transparent Work Tracking - What I'm Building, For Whom, And When It Delivers</p>
+          </div>
+
+          <div class="card" style="margin-bottom:18px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; padding:12px 18px;">
+            <strong id="dashTodayInfo">Today: Loading...</strong>
+            <span class="badge badge-teal">IST Auto-Sync Active</span>
+          </div>
+
+          <div class="lockable-target">
+            <div class="grid-4" style="margin-bottom:16px;">
+              <div class="card"><div class="stat-lbl">Total Projects</div><div class="stat-val tabular" id="dashTotalProjects">5</div></div>
+              <div class="card"><div class="stat-lbl">In Progress</div><div class="stat-val tabular" id="dashInProgress">3</div></div>
+              <div class="card"><div class="stat-lbl">Completed</div><div class="stat-val tabular" id="dashCompleted">2</div></div>
+              <div class="card"><div class="stat-lbl">Upcoming Meetings</div><div class="stat-val tabular" id="dashMeetingsCount">2</div></div>
+            </div>
+
+            <div class="card" style="margin-bottom:24px; padding:16px;">
+              <div style="display:flex; justify-content:space-between; font-size:13.5px; font-weight:600; margin-bottom:6px;">
+                <span>Overall Completion</span><span class="tabular" id="overallCompletionLabel">65%</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill fill-teal" id="overallCompletionBar" style="width:65%;"></div></div>
+            </div>
+
+            <!-- Meetings Table -->
+            <div class="card" style="margin-bottom:24px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
+                <h3>Meetings &amp; Calendar</h3>
+                <button type="button" class="btn btn-primary btn-sm" onclick="runWithTrial(toggleMeetingForm)">Add Meeting</button>
+              </div>
+              <div class="inline-form" id="meetingFormBox">
+                <div class="form-grid">
+                  <div><label class="field-label" for="mDate">Date</label><input id="mDate" class="input-ctrl" type="text" placeholder="Dec 18, 2026" /></div>
+                  <div><label class="field-label" for="mTime">Time</label><input id="mTime" class="input-ctrl" type="text" placeholder="7:30 PM IST" /></div>
+                  <div><label class="field-label" for="mWith">Meeting With</label><input id="mWith" class="input-ctrl" type="text" placeholder="Client Name" /></div>
+                  <div><label class="field-label" for="mType">Type</label><input id="mType" class="input-ctrl" type="text" placeholder="Text Chat" /></div>
+                </div>
+                <button type="button" class="btn btn-primary btn-sm" onclick="saveNewMeeting()">Save Meeting</button>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="toggleMeetingForm()">Cancel</button>
+                <div id="meetingFormMsg" class="error-text"></div>
+              </div>
+              <div class="filter-row" id="meetingFilters">
+                <button type="button" class="filter-btn active" onclick="filterMeetings('All', this)">All</button>
+                <button type="button" class="filter-btn" onclick="filterMeetings('Confirmed', this)">Confirmed</button>
+                <button type="button" class="filter-btn" onclick="filterMeetings('Scheduled', this)">Scheduled</button>
+                <button type="button" class="filter-btn" onclick="filterMeetings('Pending', this)">Pending</button>
+              </div>
+              <div class="table-scroll">
+                <table>
+                  <thead><tr><th>Date</th><th>Time</th><th>Meeting With</th><th>Type</th><th>Status</th><th>Edit</th></tr></thead>
+                  <tbody id="meetingsTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Task Tracker Table -->
+            <div class="card" style="margin-bottom:24px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
+                <div><h3>Task Tracker - Starting Date To Deadline</h3><p style="font-size:13px; color:var(--text-muted);">How Much Work Is Left, Who Gave It, When It Started, When It Ends</p></div>
+                <button type="button" class="btn btn-primary btn-sm" onclick="runWithTrial(toggleTaskForm)">Add New Task</button>
+              </div>
+              <div class="inline-form" id="taskFormBox">
+                <div class="form-grid">
+                  <div><label class="field-label" for="tkName">Task Name</label><input id="tkName" class="input-ctrl" type="text" /></div>
+                  <div><label class="field-label" for="tkGiven">Given By</label><input id="tkGiven" class="input-ctrl" type="text" /></div>
+                  <div><label class="field-label" for="tkStart">Starting Date</label><input id="tkStart" class="input-ctrl" type="text" /></div>
+                  <div><label class="field-label" for="tkDeadline">Deadline</label><input id="tkDeadline" class="input-ctrl" type="text" /></div>
+                  <div><label class="field-label" for="tkStatus">Status</label><select id="tkStatus" class="select-ctrl"><option value="In Progress">In Progress</option><option value="Completed">Completed</option><option value="Pending">Pending</option><option value="Overdue">Overdue</option></select></div>
+                  <div><label class="field-label" for="tkLeft">Work Left %</label><input id="tkLeft" class="input-ctrl" type="number" min="0" max="100" value="50" /></div>
+                </div>
+                <button type="button" class="btn btn-primary btn-sm" onclick="saveNewTask()">Save Task</button>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="toggleTaskForm()">Cancel</button>
+                <div id="taskFormMsg" class="error-text"></div>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; margin-bottom:14px;">
+                <div class="filter-row" id="taskFilters" style="margin-bottom:0;">
+                  <button type="button" class="filter-btn active" onclick="filterTasks('All', this)">All Tasks</button>
+                  <button type="button" class="filter-btn" onclick="filterTasks('In Progress', this)">In Progress</button>
+                  <button type="button" class="filter-btn" onclick="filterTasks('Completed', this)">Completed</button>
+                  <button type="button" class="filter-btn" onclick="filterTasks('Overdue', this)">Overdue</button>
+                </div>
+                <div style="min-width:220px;"><input id="taskSearchInput" class="input-ctrl" type="text" placeholder="Search Task or Client..." oninput="renderTasksTable()" /></div>
+              </div>
+              <div class="table-scroll">
+                <table>
+                  <thead><tr><th>Task Name</th><th>Given By / Client</th><th>Starting Date</th><th style="cursor:pointer;" onclick="toggleDeadlineSort()">Deadline <span id="sortIndicator">&#8597;</span></th><th>Status</th><th>Work Left %</th><th>Action</th></tr></thead>
+                  <tbody id="tasksTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Project Report Section -->
+            <div class="card">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+                <div>
+                  <span class="badge badge-blue" style="margin-bottom:6px;">Project Report</span>
+                  <h3 style="font-size:18px;">AETERNA AI &amp; MailMind OS Executive Report</h3>
+                  <p style="font-size:13.5px; color:var(--text-muted);">Download or print full architectural summary, project completion metrics, and milestones.</p>
+                </div>
+                <button type="button" class="btn btn-primary" onclick="runWithTrial(downloadProjectReport)">Download / Print Report</button>
+              </div>
+            </div>
+
+            <div class="lock-overlay" onclick="openPaywallModal()">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <strong>Dashboard, Calendar, Task Tracker &amp; Report Locked</strong>
+              <span class="btn btn-primary btn-sm">Upgrade to Unlock</span>
+            </div>
+          </div>
+
+          <!-- Work Reach & Availability -->
+          <div class="card" style="margin-top:24px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+              <h3>Work Reach &amp; Availability</h3>
+              <a href="https://www.linkedin.com/in/munazza-r-380b182b4" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Book Meeting on LinkedIn</a>
+            </div>
+            <div class="grid-3">
+              <div class="stat-card"><strong>Available Hours</strong><p style="font-size:13.5px;">Mon-Sat, 6 PM - 11 PM IST / US Time Zones Friendly</p></div>
+              <div class="stat-card"><strong>Response Time</strong><p style="font-size:13.5px;">Within 24 Hours on LinkedIn</p></div>
+              <div class="stat-card"><strong>Current Availability</strong><p style="font-size:13.5px;">Accepting 2 New Projects <span class="badge badge-teal">Open</span></p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TESTIMONIALS + PRICING + BOOK A CALL + HIRE ME (Allowed Even When Locked) -->
+      <section id="testimonials" class="reveal">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="section-title">Client Testimonials &amp; Reviews</h2>
+            <p class="section-subtitle">Verified feedback on Voice AI latency, Multi-Agent systems, and Full Stack delivery.</p>
+          </div>
+          <div class="grid-3">
+            <div class="card">
+              <span class="badge badge-teal" style="margin-bottom:8px;">5.0 Rating</span>
+              <p style="font-size:14px; margin-bottom:12px;">"Munazza built our production voice triage workflow with sub-second response times. Clear async communication and zero bugs."</p>
+              <strong style="font-size:13.5px; color:var(--text-heading);">David Mercer · CTO, FinOps SaaS (US)</strong>
+            </div>
+            <div class="card">
+              <span class="badge badge-blue" style="margin-bottom:8px;">5.0 Rating</span>
+              <p style="font-size:14px; margin-bottom:12px;">"MailMind OS and the multi-agent architecture saved our operations team 20+ hours weekly. Exceptional engineering rigor."</p>
+              <strong style="font-size:13.5px; color:var(--text-heading);">Priya Nair · Product Lead, Automation Studio</strong>
+            </div>
+            <div class="card">
+              <span class="badge badge-teal" style="margin-bottom:8px;">5.0 Rating</span>
+              <p style="font-size:14px; margin-bottom:12px;">"Delivered a polished Full Stack AI dashboard ahead of deadline. Open, responsive, and easy to work with across US hours."</p>
+              <strong style="font-size:13.5px; color:var(--text-heading);">Liam Brooks · Startup Founder</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRICING & BOOK A CALL SECTION -->
+      <section id="pricing" class="reveal">
+        <div class="container">
+          <div class="section-head" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:14px;">
+            <div>
+              <h2 class="section-title">AETERNA AI Plans &amp; Pricing (USD)</h2>
+              <p class="section-subtitle">Choose your plan to unlock unlimited access, or book a consultation call below.</p>
+            </div>
+            <div class="filter-row" style="margin-bottom:0;">
+              <button type="button" class="filter-btn active" id="pageBillMonthlyBtn" onclick="setBillingCycle('monthly')">Monthly</button>
+              <button type="button" class="filter-btn" id="pageBillYearlyBtn" onclick="setBillingCycle('yearly')">Yearly (Save 20%)</button>
+            </div>
+          </div>
+
+          <div class="grid-3" id="inlinePricingGrid" style="margin-bottom:28px;"></div>
+
+          <!-- Book A Call + Hire Me -->
+          <div class="grid-2">
+            <div class="card">
+              <h3 style="font-size:18px; margin-bottom:8px;">Book A Call / Consultation</h3>
+              <p style="font-size:13.5px; color:var(--text-muted); margin-bottom:14px;">Schedule a text chat interview or AI architecture discovery call.</p>
+              <div class="field-group"><label class="field-label" for="bkName">Your Name</label><input id="bkName" class="input-ctrl" type="text" placeholder="Full Name" /></div>
+              <div class="field-group"><label class="field-label" for="bkDate">Preferred Date</label><input id="bkDate" class="input-ctrl" type="text" placeholder="Dec 14, 2026" /></div>
+              <div class="field-group"><label class="field-label" for="bkService">Service Needed</label><select id="bkService" class="select-ctrl"><option value="Voice AI Agent">Voice AI Agent</option><option value="Multi-Agent System">Multi-Agent System</option><option value="Full Stack AI App">Full Stack AI App</option><option value="10-Min Trial Task">10-Min Trial Task</option></select></div>
+              <div id="bkError" class="error-text" style="margin-bottom:8px;"></div>
+              <button type="button" class="btn btn-primary" onclick="runWithTrial(submitBooking)">Book Call</button>
+            </div>
+
+            <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+              <div>
+                <span class="badge badge-teal" style="margin-bottom:10px;">Available for Work Now</span>
+                <h3 style="font-size:22px; margin-bottom:8px;">Let's Build Your AI Agent</h3>
+                <p style="font-size:14px; margin-bottom:14px;">Remote - US Time Zones | Reply Within 24 Hours. Open to text chat interview and 10-min trial task to prove quality.</p>
+                <div style="display:grid; gap:6px; font-size:13.5px; margin-bottom:18px;">
+                  <div>Available for Full Stack Work</div>
+                  <div>Available for Voice AI Agents</div>
+                  <div>Available for Multi-Agent Systems</div>
+                </div>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                <a href="https://www.linkedin.com/in/munazza-r-380b182b4" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Hire Me on LinkedIn</a>
+                <a href="https://github.com/MunazzaRoohiMohammadGhazanfer" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">View GitHub</a>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="copyHireIntro()">Copy My Intro</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ SECTION (First 3 shown when locked, all 10 when unlocked) -->
+      <section id="faq" class="reveal">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            <p class="section-subtitle">Quick, transparent answers about AETERNA AI, pricing, trials, and working with Munazza Roohi.</p>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; margin-bottom:18px;">
+            <div style="min-width:240px; flex:1; max-width:420px;">
+              <input id="faqSearchInput" class="input-ctrl" type="text" placeholder="Search FAQ questions..." oninput="renderFaqList()" />
+            </div>
+            <span class="badge badge-grey" id="faqCountBadge">10 Questions</span>
+          </div>
+          <div id="faqList"></div>
+          <div class="card" style="margin-top:20px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+            <div>
+              <strong>Still have questions? Chat with EMMA AI</strong>
+              <p style="font-size:13px; color:var(--text-muted);">Instant support for AETERNA AI plans, trials, and services.</p>
+            </div>
+            <button type="button" class="btn btn-primary" onclick="openEmmaChat()">Chat with EMMA AI</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+      <div>&copy; 2026 AETERNA AI | Crafted by Munazza Roohi</div>
+      <div style="margin-top:4px; font-size:12.5px; color:var(--text-muted);">Built by Munazza Roohi | Maharashtra, India | Full Stack Developer &amp; Voice AI Architect</div>
+      <div class="footer-links">
+        <button type="button" onclick="openPolicyModal('privacy')">Privacy Policy</button>
+        <button type="button" onclick="openPolicyModal('terms')">Terms of Service</button>
+        <button type="button" onclick="openPolicyModal('refund')">Refund Policy</button>
+        <button type="button" onclick="openAdminGate()">Admin</button>
+      </div>
+      <div class="tabular" id="footerLastUpdated" style="font-size:12px; color:var(--text-muted);">Last Updated: Loading...</div>
+    </footer>
+  </div>
+
+  <!-- COMING SOON MODAL -->
+  <div class="modal-backdrop" id="comingSoonModal" role="dialog" aria-modal="true" onclick="closeComingSoonModal()">
+    <div class="modal-card narrow" onclick="event.stopPropagation()">
+      <button type="button" class="modal-close-x" onclick="closeComingSoonModal()" aria-label="Close">&times;</button>
+      <span class="badge badge-blue" style="margin-bottom:8px;">In Development</span>
+      <h2 style="font-size:22px; margin-bottom:6px;">Something Big Is Coming at AETERNA AI</h2>
+      <p style="font-size:14px; color:var(--text-muted); margin-bottom:14px;">New AI Agents, AI Projects &amp; AI Apps Are In Development</p>
+      <div style="display:grid; gap:10px; margin-bottom:16px;">
+        <div class="stat-card"><strong>MailMind OS 2.0</strong> — 26 AI Agents (Coming Soon)</div>
+        <div class="stat-card"><strong>AEGIS AI</strong> — Next-Gen Multi-Agent System (In Progress)</div>
+        <div class="stat-card"><strong>SoulFriend AI 2.0</strong> — Voice AI Companion (Coming Soon)</div>
+      </div>
+      <p style="font-size:13.5px; margin-bottom:16px;">Stay connected on LinkedIn and GitHub for launch updates.</p>
+      <div style="display:flex; flex-wrap:wrap; gap:8px;">
+        <a href="https://www.linkedin.com/in/munazza-r-380b182b4" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Follow on LinkedIn</a>
+        <a href="https://github.com/MunazzaRoohiMohammadGhazanfer" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Explore GitHub</a>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="closeComingSoonModal()">Explore My Work</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAYWALL MODAL (3 Plans: $9.99, $19.99, $49.99) -->
+  <div class="modal-backdrop" id="paywallModal" role="dialog" aria-modal="true" onclick="closePaywallWithoutPaying()">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <button type="button" class="modal-close-x" onclick="closePaywallWithoutPaying()" aria-label="Close Paywall">&times;</button>
+      <div style="text-align:center; margin-bottom:20px;">
+        <h2 style="font-size:24px; margin-bottom:6px;">Your 3 Free Trials Are Finished</h2>
+        <p style="color:var(--text-muted); margin-bottom:14px;">Choose Your Plan - Unlock Unlimited AETERNA AI</p>
+        <div class="filter-row" style="justify-content:center; margin-bottom:8px;">
+          <button type="button" class="filter-btn active" id="modalBillMonthlyBtn" onclick="setBillingCycle('monthly')">Monthly</button>
+          <button type="button" class="filter-btn" id="modalBillYearlyBtn" onclick="setBillingCycle('yearly')">Yearly (Save 20%)</button>
+        </div>
+        <p id="yearlySavingsNote" class="hidden" style="font-size:12.5px; color:var(--teal-text); font-weight:600;">Save 20% - Basic $95.90/year, Premium $191.90/year, Premium Pro $479.90/year</p>
+      </div>
+
+      <div class="grid-3" id="paywallPlansGrid" style="margin-bottom:18px;"></div>
+
+      <div style="text-align:center; border-top:1px solid var(--border-color); padding-top:14px;">
+        <div style="display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:600; color:var(--text-heading); margin-bottom:10px;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span>7 Days Money Back Guarantee | Secure Payment | Cancel Anytime</span>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-bottom:8px;">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="closePaywallWithoutPaying(); openEmmaChat();">Need Help? Chat with EMMA AI</button>
+          <a href="https://wa.me/?text=Hi%20Munazza%20I%20need%20help%20with%20AETERNA%20AI%20plans" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">WhatsApp Support</a>
+        </div>
+        <p style="font-size:12px; color:var(--text-muted);">Demo Payment - No real money will be charged in this demo version.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAYMENT CHECKOUT MODAL -->
+  <div class="modal-backdrop" id="checkoutModal" role="dialog" aria-modal="true" onclick="closeCheckoutModal()">
+    <div class="modal-card narrow" onclick="event.stopPropagation()">
+      <button type="button" class="modal-close-x" onclick="closeCheckoutModal()" aria-label="Close Payment">&times;</button>
+      <span class="badge badge-teal" id="checkoutPlanBadge" style="margin-bottom:8px;">Selected Plan</span>
+      <h2 style="font-size:20px; margin-bottom:4px;">Complete Secure Payment (USD)</h2>
+      <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:14px;">Demo Payment - No real money will be charged in this demo version.</p>
+      <div class="field-group"><label class="field-label" for="payCard">Card Number (16 digits)</label><input id="payCard" class="input-ctrl tabular" type="text" maxlength="19" placeholder="4242 4242 4242 4242" /></div>
+      <div class="grid-2" style="gap:10px;">
+        <div class="field-group"><label class="field-label" for="payExpiry">Expiry (MM/YY)</label><input id="payExpiry" class="input-ctrl tabular" type="text" maxlength="5" placeholder="12/28" /></div>
+        <div class="field-group"><label class="field-label" for="payCvv">CVV (3 digits)</label><input id="payCvv" class="input-ctrl tabular" type="password" maxlength="3" placeholder="123" /></div>
+      </div>
+      <div class="field-group"><label class="field-label" for="payName">Name on Card</label><input id="payName" class="input-ctrl" type="text" placeholder="Full Name" /></div>
+      <div class="grid-2" style="gap:10px;">
+        <div class="field-group"><label class="field-label" for="payEmail">Email</label><input id="payEmail" class="input-ctrl" type="email" placeholder="you@example.com" /></div>
+        <div class="field-group"><label class="field-label" for="payCountry">Country</label><input id="payCountry" class="input-ctrl" type="text" value="United States" /></div>
+      </div>
+      <div id="checkoutError" class="error-text" style="margin-bottom:10px;"></div>
+      <button type="button" class="btn btn-primary" style="width:100%;" id="checkoutPayBtn" onclick="processDemoPayment()">Pay $19.99</button>
+    </div>
+  </div>
+
+  <!-- PAYMENT SUCCESS & RECEIPT MODAL -->
+  <div class="modal-backdrop" id="paySuccessModal" role="dialog" aria-modal="true" onclick="closePaySuccessModal()">
+    <div class="modal-card narrow" onclick="event.stopPropagation()">
+      <span class="badge badge-teal" style="margin-bottom:8px;">Payment Confirmed</span>
+      <h2 style="font-size:22px; margin-bottom:6px;">Welcome to AETERNA PRO</h2>
+      <div class="stat-card" id="receiptBox" style="margin:14px 0; font-size:13.5px; display:grid; gap:6px;"></div>
+      <div style="display:flex; flex-wrap:wrap; gap:8px;">
+        <button type="button" class="btn btn-primary" onclick="closePaySuccessModal()">Start Using AETERNA AI</button>
+        <button type="button" class="btn btn-secondary" onclick="window.print()">Download Receipt</button>
+        <button type="button" class="btn btn-secondary" onclick="closePaySuccessModal(); openEmmaChat();">Need Help?</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- POLICY MODAL (Privacy / Terms / Refund) -->
+  <div class="modal-backdrop" id="policyModal" role="dialog" aria-modal="true" onclick="closeModalById('policyModal')">
+    <div class="modal-card narrow" onclick="event.stopPropagation()">
+      <button type="button" class="modal-close-x" onclick="closeModalById('policyModal')" aria-label="Close">&times;</button>
+      <h2 id="policyTitle" style="font-size:20px; margin-bottom:10px;">Policy</h2>
+      <p id="policyBody" style="font-size:14px; margin-bottom:18px;"></p>
+      <button type="button" class="btn btn-primary btn-sm" onclick="closeModalById('policyModal')">Close</button>
+    </div>
+  </div>
+
+  <!-- ADMIN PANEL MODAL (Munazza Only) -->
+  <div class="modal-backdrop" id="adminModal" role="dialog" aria-modal="true" onclick="closeModalById('adminModal')">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <button type="button" class="modal-close-x" onclick="closeModalById('adminModal')" aria-label="Close Admin">&times;</button>
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:18px;">
+        <div>
+          <span class="badge badge-gemini">Munazza Admin</span>
+          <h2 style="font-size:22px; margin-top:4px;">AETERNA AI Admin Dashboard</h2>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" onclick="window.print()">Export / Print</button>
+      </div>
+      <div class="grid-4" id="adminSummaryCards" style="margin-bottom:18px;"></div>
+      <h3 style="font-size:16px; margin-bottom:8px;">Registered Users</h3>
+      <div class="table-scroll" style="margin-bottom:18px;">
+        <table>
+          <thead><tr><th>Name</th><th>Email</th><th>Plan</th><th>Trials Left</th><th>Status</th></tr></thead>
+          <tbody id="adminUsersBody"></tbody>
+        </table>
+      </div>
+      <h3 style="font-size:16px; margin-bottom:8px;">Bookings</h3>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Booking ID</th><th>Name</th><th>Date</th><th>Service</th></tr></thead>
+          <tbody id="adminBookingsBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN PASSWORD PROMPT MODAL -->
+  <div class="modal-backdrop" id="adminAuthModal" role="dialog" aria-modal="true" onclick="closeModalById('adminAuthModal')">
+    <div class="modal-card narrow" onclick="event.stopPropagation()">
+      <button type="button" class="modal-close-x" onclick="closeModalById('adminAuthModal')" aria-label="Close">&times;</button>
+      <h2 style="font-size:18px; margin-bottom:8px;">Admin Access</h2>
+      <p style="font-size:13px; color:var(--text-muted); margin-bottom:12px;">Enter Munazza Admin Password (demo: 123456)</p>
+      <input id="adminPassInput" class="input-ctrl" type="password" placeholder="Password" onkeydown="if(event.key==='Enter'){verifyAdminPass();}" />
+      <div id="adminPassErr" class="error-text" style="margin-bottom:10px;"></div>
+      <button type="button" class="btn btn-primary btn-sm" onclick="verifyAdminPass()">Open Admin Panel</button>
+    </div>
+  </div>
+
+  <!-- EMMA AI CHAT WIDGET -->
+  <button type="button" class="emma-fab" id="emmaFabBtn" onclick="toggleEmmaChat()">
+    <span class="teal-dot" aria-hidden="true"></span>
+    <span>Online · Chat with EMMA AI</span>
+  </button>
+
+  <div class="emma-chat-window" id="emmaChatWindow" role="dialog" aria-label="EMMA AI Customer Care">
+    <div class="emma-header">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <div class="emma-avatar">E</div>
+        <div>
+          <strong style="display:block; font-size:13.5px; color:var(--text-heading);">EMMA AI - Customer Care</strong>
+          <span style="font-size:11.5px; color:var(--teal-text);">Online | Replies Instantly</span>
+        </div>
+      </div>
+      <div style="display:flex; gap:6px;">
+        <button type="button" class="emma-icon-btn" onclick="clearEmmaChat()" title="Clear Chat">&#128465;</button>
+        <button type="button" class="emma-icon-btn" onclick="toggleEmmaChat()" title="Close">&times;</button>
+      </div>
+    </div>
+    <div class="emma-messages" id="emmaMessagesBox"></div>
+    <div class="emma-chips">
+      <button type="button" class="chip-btn" onclick="sendEmmaQuick('Pricing')">Pricing</button>
+      <button type="button" class="chip-btn" onclick="sendEmmaQuick('Hire Munazza')">Hire Munazza</button>
+      <button type="button" class="chip-btn" onclick="sendEmmaQuick('Services')">Services</button>
+      <button type="button" class="chip-btn" onclick="sendEmmaQuick('Track Project')">Track Project</button>
+      <button type="button" class="chip-btn" onclick="sendEmmaQuick('Talk to Human')">Talk to Human</button>
+    </div>
+    <div class="emma-input-row">
+      <button type="button" class="emma-icon-btn" onclick="insertEmmaEmoji()" title="Emoji">&#128522;</button>
+      <input id="emmaInput" class="input-ctrl" type="text" placeholder="Ask EMMA AI anything..." onkeydown="if(event.key==='Enter'){sendEmmaMessage();}" />
+      <button type="button" class="btn btn-primary btn-sm" id="emmaSendBtn" onclick="sendEmmaMessage()">Send</button>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast-msg" id="toastMsg" role="status" aria-live="polite"></div>
+
+  <script>
+    // ---------------- GLOBALS & SAFE STORAGE ----------------
+    var currentUser = null;
+    var billingCycle = "monthly";
+    var selectedPlanObj = null;
+
+    var plansCatalog = [
+      {
+        id: "basic",
+        name: "BASIC",
+        badge: "Starter",
+        badgeClass: "badge-grey",
+        monthly: 9.99,
+        yearly: 95.90,
+        audience: "For Students & Beginners",
+        features: [
+          "50 AI Tool Uses / Month",
+          "EMMA AI Basic Chat (100 messages)",
+          "1 Project Dashboard",
+          "Basic FAQ + Email Support",
+          "1 User Only"
+        ],
+        btnClass: "btn-secondary",
+        btnLabelMonthly: "Start Basic - $9.99/mo",
+        btnLabelYearly: "Start Basic - $95.90/yr"
+      },
+      {
+        id: "premium",
+        name: "PREMIUM",
+        badge: "MOST POPULAR",
+        badgeClass: "badge-teal",
+        popular: true,
+        monthly: 19.99,
+        yearly: 191.90,
+        audience: "For Creators & Business Owners",
+        features: [
+          "Unlimited AI Tool Uses",
+          "EMMA AI PRO 24/7 Unlimited Chat",
+          "Unlimited Projects + Dashboard + Calendar + Task Tracker",
+          "Project Report Download + Priority WhatsApp Support",
+          "3 Users Included"
+        ],
+        btnClass: "btn-primary",
+        btnLabelMonthly: "Go Premium - $19.99/mo",
+        btnLabelYearly: "Go Premium - $191.90/yr"
+      },
+      {
+        id: "premium_pro",
+        name: "PREMIUM PRO",
+        badge: "PREMIUM PRO",
+        badgeClass: "badge-gemini",
+        monthly: 49.99,
+        yearly: 479.90,
+        audience: "For Companies & Global Brands",
+        features: [
+          "Everything in Premium",
+          "Dedicated EMMA AI + Custom Branding",
+          "1-on-1 Call with Munazza Roohi Every Week",
+          "Team Access - 10 Users",
+          "Priority VIP Support 24/7"
+        ],
+        btnClass: "btn-gemini",
+        btnLabelMonthly: "Go Premium Pro - $49.99/mo",
+        btnLabelYearly: "Go Premium Pro - $479.90/yr"
+      }
+    ];
+
+    function safeText(str) {
+      try {
+        return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      } catch (e) { return ""; }
+    }
+
+    function showToast(msg) {
+      try {
+        var el = document.getElementById("toastMsg");
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add("show");
+        setTimeout(function() { el.classList.remove("show"); }, 2600);
+      } catch (e) {}
+    }
+
+    function copyTextSafely(text, successMsg) {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function() { showToast(successMsg || "Copied!"); }).catch(function() { fallbackCopy(text, successMsg); });
+        } else fallbackCopy(text, successMsg);
+      } catch (e) { showToast("Try again"); }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.focus(); ta.select();
+        document.execCommand("copy"); document.body.removeChild(ta);
+        showToast(successMsg || "Copied!");
+      } catch (e) { showToast("Try again"); }
+    }
+
+    function getUsersMap() {
+      try {
+        var raw = localStorage.getItem("aeterna_users_v2");
+        var map = raw ? JSON.parse(raw) : {};
+        if (!map["demo@aeterna.ai"]) {
+          map["demo@aeterna.ai"] = { name: "Demo User", email: "demo@aeterna.ai", pass: "123456", trialsLeft: 3, paid: false, plan: "Free", expiryDate: "", receiptId: "", lockedChatUsed: false };
+        }
+        if (!map["munazza@aeterna.ai"]) {
+          map["munazza@aeterna.ai"] = { name: "Munazza Roohi", email: "munazza@aeterna.ai", pass: "123456", trialsLeft: 3, paid: true, plan: "PREMIUM PRO", expiryDate: "Lifetime", receiptId: "AET-PAY-0001", lockedChatUsed: false };
+        }
+        return map;
+      } catch (e) { return {}; }
+    }
+
+    function saveUsersMap(map) {
+      try { localStorage.setItem("aeterna_users_v2", JSON.stringify(map)); } catch (e) {}
+    }
+
+    function saveCurrentUserRecord() {
+      try {
+        if (!currentUser) return;
+        var map = getUsersMap();
+        map[currentUser.email] = currentUser;
+        saveUsersMap(map);
+      } catch (e) {}
+    }
+
+    // ---------------- THEME (LIGHT DEFAULT / DARK #1E1E20) ----------------
+    function initTheme() {
+      try {
+        var saved = localStorage.getItem("aeterna_theme");
+        var isDark = false;
+        if (saved === "dark") isDark = true;
+        else if (saved === "light") isDark = false;
+        else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) isDark = true;
+        applyTheme(isDark);
+      } catch (e) {}
+    }
+
+    function applyTheme(isDark) {
+      try {
+        if (isDark) document.body.classList.add("dark-mode");
+        else document.body.classList.remove("dark-mode");
+        var labels = document.querySelectorAll(".theme-label");
+        for (var i = 0; i < labels.length; i++) {
+          labels[i].textContent = isDark ? "Light" : "Dark";
+        }
+      } catch (e) {}
+    }
+
+    function toggleTheme() {
+      try {
+        var isDark = !document.body.classList.contains("dark-mode");
+        applyTheme(isDark);
+        localStorage.setItem("aeterna_theme", isDark ? "dark" : "light");
+      } catch (e) {}
+    }
+
+    // ---------------- DATE / DAY / TIME AUTOMATION (ASIA/KOLKATA) ----------------
+    function getISTDateParts(dateObj) {
+      try {
+        var d = dateObj || new Date();
+        var fullDate = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Kolkata", weekday: "long", year: "numeric", month: "long", day: "numeric" }).format(d);
+        var time = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Kolkata", hour: "numeric", minute: "2-digit", hour12: true }).format(d);
+        var timeSec = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Kolkata", hour: "numeric", minute: "2-digit", second: "2-digit", hour12: true }).format(d);
+        var hourNum = Number(new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Kolkata", hour: "numeric", hour12: false }).format(d));
+        var ymd = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
+        var greeting = "Good Night";
+        if (hourNum >= 5 && hourNum < 12) greeting = "Good Morning";
+        else if (hourNum >= 12 && hourNum < 17) greeting = "Good Afternoon";
+        else if (hourNum >= 17 && hourNum < 21) greeting = "Good Evening";
+        return { fullDate: fullDate, time: time, timeSec: timeSec, greeting: greeting, ymd: ymd };
+      } catch (e) {
+        return { fullDate: new Date().toDateString(), time: "", timeSec: "", greeting: "Hello", ymd: "2026-12-03" };
+      }
+    }
+
+    function updateClocks() {
+      try {
+        var p = getISTDateParts(new Date());
+        var bar = document.getElementById("liveClockBar");
+        if (bar) bar.textContent = p.fullDate + " | " + p.timeSec + " IST";
+        var authBar = document.getElementById("authClockPill");
+        if (authBar) authBar.textContent = p.fullDate + " | " + p.timeSec + " IST";
+        var hg = document.getElementById("heroGreeting");
+        if (hg) hg.textContent = p.greeting + " · AETERNA AI";
+        var dt = document.getElementById("dashTodayInfo");
+        if (dt) dt.textContent = "Today: " + p.fullDate + " · " + p.time + " IST";
+      } catch (e) {}
+    }
+
+    // ---------------- 3-SECOND HIGH-TECH AI INTRO ----------------
+    var introTimer = null;
+    function startIntroOrSkip() {
+      try {
+        var rememberedEmail = localStorage.getItem("aeterna_remember_email");
+        var seenIntro = sessionStorage.getItem("aeterna_intro_done");
+        if (rememberedEmail && getUsersMap()[rememberedEmail]) {
+          document.getElementById("introOverlay").classList.add("hidden");
+          loginSuccessFlow(getUsersMap()[rememberedEmail], true);
+          return;
+        }
+        if (seenIntro === "1") {
+          document.getElementById("introOverlay").classList.add("hidden");
+          document.getElementById("authGate").classList.remove("hidden");
+          return;
+        }
+        var pct = 0;
+        var fill = document.getElementById("introProgressFill");
+        var pctTxt = document.getElementById("introPctText");
+        var typ = document.getElementById("introTypingText");
+        introTimer = setInterval(function() {
+          pct += 2;
+          if (pct > 100) pct = 100;
+          if (fill) fill.style.width = pct + "%";
+          if (pctTxt) pctTxt.textContent = pct + "%";
+          if (typ) {
+            if (pct < 36) typ.textContent = "Initializing AETERNA AI...";
+            else if (pct < 72) typ.textContent = "Loading Neural Network...";
+            else typ.textContent = "EMMA AI is Online...";
+          }
+          if (pct >= 100) finishIntro();
+        }, 58);
+      } catch (e) { finishIntro(); }
+    }
+
+    function finishIntro() {
+      try {
+        if (introTimer) clearInterval(introTimer);
+        sessionStorage.setItem("aeterna_intro_done", "1");
+        var ov = document.getElementById("introOverlay");
+        if (ov) {
+          ov.classList.add("fade-out");
+          setTimeout(function() { ov.classList.add("hidden"); }, 420);
+        }
+        if (!currentUser) {
+          document.getElementById("authGate").classList.remove("hidden");
+        }
+      } catch (e) {}
+    }
+
+    // ---------------- SIGN UP / SIGN IN GATE ----------------
+    function switchAuthTab(tab) {
+      try {
+        document.getElementById("siError").textContent = "";
+        document.getElementById("suError").textContent = "";
+        if (tab === "signin") {
+          document.getElementById("signInForm").classList.remove("hidden");
+          document.getElementById("signUpForm").classList.add("hidden");
+          document.getElementById("tabSignInBtn").classList.add("active");
+          document.getElementById("tabSignUpBtn").classList.remove("active");
+        } else {
+          document.getElementById("signInForm").classList.add("hidden");
+          document.getElementById("signUpForm").classList.remove("hidden");
+          document.getElementById("tabSignInBtn").classList.remove("active");
+          document.getElementById("tabSignUpBtn").classList.add("active");
+        }
+      } catch (e) {}
+    }
+
+    function isValidEmail(em) {
+      if (!em || !em.includes("@") || !em.includes(".") || em.length < 6) return false;
+      var parts = em.split("@");
+      if (parts.length !== 2 || parts[0].length < 1 || parts[1].length < 4 || !parts[1].includes(".")) return false;
+      return true;
+    }
+
+    function handleSignUp() {
+      try {
+        var name = document.getElementById("suName").value.trim();
+        var email = document.getElementById("suEmail").value.trim().toLowerCase();
+        var pass = document.getElementById("suPass").value;
+        var conf = document.getElementById("suConfirm").value;
+        var err = document.getElementById("suError");
+        err.textContent = "";
+        if (!name) { err.textContent = "Name is required"; return; }
+        if (!isValidEmail(email)) { err.textContent = "Please enter a valid email"; return; }
+        if (!pass || pass.length < 6) { err.textContent = "Password must be at least 6 characters"; return; }
+        if (pass !== conf) { err.textContent = "Passwords do not match"; return; }
+
+        var map = getUsersMap();
+        if (map[email]) { err.textContent = "Account already exists, please Sign In"; return; }
+        var newUser = { name: name, email: email, pass: pass, trialsLeft: 3, paid: false, plan: "Free", expiryDate: "", receiptId: "", lockedChatUsed: false };
+        map[email] = newUser;
+        saveUsersMap(map);
+        localStorage.setItem("aeterna_remember_email", email);
+        loginSuccessFlow(newUser, false);
+      } catch (e) { showToast("Try again"); }
+    }
+
+    function handleSignIn() {
+      try {
+        var email = document.getElementById("siEmail").value.trim().toLowerCase();
+        var pass = document.getElementById("siPass").value;
+        var remember = document.getElementById("siRemember").checked;
+        var err = document.getElementById("siError");
+        err.textContent = "";
+        if (!isValidEmail(email)) { err.textContent = "Please enter a valid email"; return; }
+        if (!pass || pass.length < 6) { err.textContent = "Password must be at least 6 characters"; return; }
+
+        var map = getUsersMap();
+        var u = map[email];
+        if (!u || u.pass !== pass) { err.textContent = "Invalid email or password"; return; }
+        if (remember) localStorage.setItem("aeterna_remember_email", email);
+        else localStorage.removeItem("aeterna_remember_email");
+        loginSuccessFlow(u, false);
+      } catch (e) { showToast("Try again"); }
+    }
+
+    function handleGoogleLogin() {
+      try {
+        var map = getUsersMap();
+        var email = "google.user@aeterna.ai";
+        if (!map[email]) {
+          map[email] = { name: "Google User", email: email, pass: "google-demo", trialsLeft: 3, paid: false, plan: "Free", expiryDate: "", receiptId: "", lockedChatUsed: false };
+          saveUsersMap(map);
+        }
+        localStorage.setItem("aeterna_remember_email", email);
+        loginSuccessFlow(map[email], false);
+      } catch (e) { showToast("Try again"); }
+    }
+
+    function handleForgotPassword() {
+      try {
+        var email = document.getElementById("siEmail").value.trim();
+        if (!isValidEmail(email)) {
+          document.getElementById("siError").textContent = "Please enter a valid email";
+          return;
+        }
+        showToast("Reset link sent to your email (Demo)");
+      } catch (e) {}
+    }
+
+    function handleRestoreAccess() {
+      try {
+        var email = document.getElementById("siEmail").value.trim().toLowerCase();
+        var map = getUsersMap();
+        if (!email || !map[email]) {
+          document.getElementById("siError").textContent = "Enter your paid email address first";
+          return;
+        }
+        if (map[email].paid) {
+          localStorage.setItem("aeterna_remember_email", email);
+          loginSuccessFlow(map[email], false);
+          showToast("PRO Access Restored!");
+        } else {
+          document.getElementById("siError").textContent = "No paid subscription found for this email.";
+        }
+      } catch (e) {}
+    }
+
+    function loginSuccessFlow(userObj, isAutoReload) {
+      try {
+        currentUser = userObj;
+        document.getElementById("authGate").classList.add("hidden");
+        document.getElementById("appShell").classList.remove("hidden");
+        document.getElementById("navUserName").textContent = userObj.name;
+        document.getElementById("navUserAvatar").textContent = (userObj.name || "U").charAt(0).toUpperCase();
+        applyTrialAndLockUI();
+        renderPricingCards();
+        loadEmmaHistory();
+        initScrollAnimations();
+        if (!isAutoReload) showToast("Welcome to AETERNA AI");
+        if (!isAppLocked()) setTimeout(openComingSoonModal, 1000);
+      } catch (e) {}
+    }
+
+    function handleLogout() {
+      try {
+        localStorage.removeItem("aeterna_remember_email");
+        currentUser = null;
+        document.getElementById("appShell").classList.add("hidden");
+        document.getElementById("authGate").classList.remove("hidden");
+        closeModalById("paywallModal");
+        showToast("Logged out");
+      } catch (e) {}
+    }
+
+    // ---------------- 3 FREE TRIALS + FULL LOCK SYSTEM ----------------
+    function isAppLocked() {
+      return currentUser && !currentUser.paid && Number(currentUser.trialsLeft) <= 0;
+    }
+
+    function applyTrialAndLockUI() {
+      try {
+        if (!currentUser) return;
+        var navPill = document.getElementById("trialNavPill");
+        var proBadge = document.getElementById("proNavBadge");
+        var progBar = document.getElementById("trialProgressBar");
+        var lockBanner = document.getElementById("lockBanner");
+        var emmaInput = document.getElementById("emmaInput");
+        var emmaSend = document.getElementById("emmaSendBtn");
+
+        if (currentUser.paid) {
+          document.body.classList.remove("app-locked");
+          navPill.classList.add("hidden");
+          progBar.classList.add("hidden");
+          lockBanner.classList.remove("open");
+          proBadge.classList.remove("hidden");
+          proBadge.textContent = "PRO - " + (currentUser.plan || "PREMIUM");
+          if (emmaInput) { emmaInput.disabled = false; emmaInput.placeholder = "Ask EMMA AI anything..."; }
+          if (emmaSend) emmaSend.disabled = false;
+          renderFaqList();
+          return;
+        }
+
+        proBadge.classList.add("hidden");
+        navPill.classList.remove("hidden");
+        progBar.classList.remove("hidden");
+        var left = Math.max(0, Number(currentUser.trialsLeft));
+        navPill.textContent = "Free Trials Left: " + left;
+        document.getElementById("trialDotText").textContent = left + " remaining";
+
+        var usedCount = 3 - left;
+        for (var i = 1; i <= 3; i++) {
+          var dot = document.getElementById("tdot" + i);
+          if (dot) {
+            if (i <= usedCount) dot.classList.add("used");
+            else dot.classList.remove("used");
+          }
+        }
+
+        if (left <= 0) {
+          document.body.classList.add("app-locked");
+          lockBanner.classList.add("open");
+          if (currentUser.lockedChatUsed) {
+            if (emmaInput) { emmaInput.disabled = true; emmaInput.placeholder = "Locked - Upgrade to unlock chat"; }
+            if (emmaSend) emmaSend.disabled = true;
+          }
+        } else {
+          document.body.classList.remove("app-locked");
+          lockBanner.classList.remove("open");
+        }
+        renderFaqList();
+      } catch (e) {}
+    }
+
+    function consumeTrialIfNeeded() {
+      try {
+        if (!currentUser) return false;
+        if (currentUser.paid) return true;
+        var left = Number(currentUser.trialsLeft);
+        if (left <= 0) {
+          openPaywallModal();
+          return false;
+        }
+        left = left - 1;
+        currentUser.trialsLeft = left;
+        saveCurrentUserRecord();
+        applyTrialAndLockUI();
+
+        if (left === 2) {
+          showToast("Trial 1 Used - 2 Free Trials Left, Enjoy AETERNA AI");
+        } else if (left === 1) {
+          showToast("Trial 2 Used - 1 Last Free Trial Left!");
+        } else {
+          showToast("Last Free Trial Used - Unlock PRO to Continue");
+          setTimeout(openPaywallModal, 2000);
+        }
+        return true;
+      } catch (e) { return true; }
+    }
+
+    function runWithTrial(fn) {
+      try {
+        if (isAppLocked()) {
+          openPaywallModal();
+          return;
+        }
+        if (!consumeTrialIfNeeded()) return;
+        fn();
+        addAiScore(10);
+      } catch (e) { showToast("Try again"); }
+    }
+
+    // ---------------- PAYWALL & USD PAYMENT FLOW ----------------
+    function setBillingCycle(cycle) {
+      try {
+        billingCycle = cycle;
+        var idsM = ["pageBillMonthlyBtn", "modalBillMonthlyBtn"];
+        var idsY = ["pageBillYearlyBtn", "modalBillYearlyBtn"];
+        for (var i = 0; i < 2; i++) {
+          var m = document.getElementById(idsM[i]);
+          var y = document.getElementById(idsY[i]);
+          if (m) m.classList.toggle("active", cycle === "monthly");
+          if (y) y.classList.toggle("active", cycle === "yearly");
+        }
+        var note = document.getElementById("yearlySavingsNote");
+        if (note) note.classList.toggle("hidden", cycle !== "yearly");
+        renderPricingCards();
+      } catch (e) {}
+    }
+
+    function renderPricingCards() {
+      try {
+        var targets = ["inlinePricingGrid", "paywallPlansGrid"];
+        for (var t = 0; t < targets.length; t++) {
+          var container = document.getElementById(targets[t]);
+          if (!container) continue;
+          var html = "";
+          for (var i = 0; i < plansCatalog.length; i++) {
+            var p = plansCatalog[i];
+            var priceStr = billingCycle === "yearly" ? ("$" + p.yearly.toFixed(2) + " / year") : ("$" + p.monthly.toFixed(2) + " / month");
+            var btnLbl = billingCycle === "yearly" ? p.btnLabelYearly : p.btnLabelMonthly;
+            var feats = "";
+            for (var f = 0; f < p.features.length; f++) {
+              feats += '<li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10a37f" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>' + safeText(p.features[f]) + '</span></li>';
+            }
+            html +=
+              '<div class="pricing-card' + (p.popular ? ' popular' : '') + '">' +
+              '<div>' +
+              '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;"><strong>' + safeText(p.name) + '</strong><span class="badge ' + p.badgeClass + '">' + safeText(p.badge) + '</span></div>' +
+              '<div class="pricing-price tabular">' + priceStr + '</div>' +
+              '<p style="font-size:13px; color:var(--text-muted); margin:4px 0 14px;">' + safeText(p.audience) + '</p>' +
+              '<ul class="pricing-list">' + feats + '</ul>' +
+              '</div>' +
+              '<button type="button" class="btn ' + p.btnClass + '" style="width:100%;" onclick="selectPlanForCheckout(\'' + p.id + '\')">' + safeText(btnLbl) + '</button>' +
+              '</div>';
+          }
+          container.innerHTML = html;
+        }
+      } catch (e) {}
+    }
+
+    function openPaywallModal() {
+      try {
+        renderPricingCards();
+        document.getElementById("paywallModal").classList.add("open");
+      } catch (e) {}
+    }
+
+    function closePaywallWithoutPaying() {
+      try {
+        closeModalById("paywallModal");
+        if (isAppLocked()) {
+          showToast("You are still locked — Need Help? Chat with EMMA AI");
+        }
+      } catch (e) {}
+    }
+
+    function selectPlanForCheckout(planId) {
+      try {
+        for (var i = 0; i < plansCatalog.length; i++) {
+          if (plansCatalog[i].id === planId) { selectedPlanObj = plansCatalog[i]; break; }
+        }
+        if (!selectedPlanObj) return;
+        var amount = billingCycle === "yearly" ? selectedPlanObj.yearly.toFixed(2) : selectedPlanObj.monthly.toFixed(2);
+        document.getElementById("checkoutPlanBadge").textContent = selectedPlanObj.name + " · $" + amount + (billingCycle === "yearly" ? "/yr" : "/mo");
+        document.getElementById("checkoutPayBtn").textContent = "Pay $" + amount;
+        document.getElementById("checkoutPayBtn").disabled = false;
+        document.getElementById("checkoutError").textContent = "";
+        if (currentUser) {
+          document.getElementById("payName").value = currentUser.name || "";
+          document.getElementById("payEmail").value = currentUser.email || "";
+        }
+        closeModalById("paywallModal");
+        document.getElementById("checkoutModal").classList.add("open");
+      } catch (e) {}
+    }
+
+    function closeCheckoutModal() {
+      closeModalById("checkoutModal");
+      if (isAppLocked()) showToast("You are still locked");
+    }
+
+    function processDemoPayment() {
+      try {
+        var card = document.getElementById("payCard").value.replace(/\s+/g, "");
+        var exp = document.getElementById("payExpiry").value.trim();
+        var cvv = document.getElementById("payCvv").value.trim();
+        var name = document.getElementById("payName").value.trim();
+        var email = document.getElementById("payEmail").value.trim();
+        var country = document.getElementById("payCountry").value.trim();
+        var err = document.getElementById("checkoutError");
+        err.textContent = "";
+
+        if (!card || !exp || !cvv || !name || !email || !country) {
+          err.textContent = "Please fill all payment fields";
+          return;
+        }
+        if (!/^\d{16}$/.test(card)) {
+          err.textContent = "Card number must be 16 digits";
+          return;
+        }
+        if (!/^\d{3}$/.test(cvv)) {
+          err.textContent = "CVV must be 3 digits";
+          return;
+        }
+
+        var btn = document.getElementById("checkoutPayBtn");
+        btn.disabled = true;
+        btn.textContent = "Processing Secure Payment...";
+
+        setTimeout(function() {
+          try {
+            var nextBill = new Date(Date.now() + (billingCycle === "yearly" ? 365 : 30) * 86400000);
+            var nextBillStr = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Kolkata", month: "short", day: "numeric", year: "numeric" }).format(nextBill);
+            var receiptId = "AET-PAY-" + Math.floor(1000 + Math.random() * 9000);
+
+            if (currentUser) {
+              currentUser.paid = true;
+              currentUser.plan = selectedPlanObj.name;
+              currentUser.expiryDate = nextBillStr;
+              currentUser.receiptId = receiptId;
+              currentUser.lockedChatUsed = false;
+              saveCurrentUserRecord();
+            }
+
+            closeModalById("checkoutModal");
+            document.getElementById("receiptBox").innerHTML =
+              '<div><strong>Receipt ID:</strong> <span class="tabular">' + receiptId + '</span></div>' +
+              '<div><strong>Plan:</strong> ' + safeText(selectedPlanObj.name) + ' (' + billingCycle + ')</div>' +
+              '<div><strong>Next Billing Date:</strong> ' + safeText(nextBillStr) + '</div>' +
+              '<div><strong>Account:</strong> ' + safeText(email) + '</div>';
+            document.getElementById("paySuccessModal").classList.add("open");
+            applyTrialAndLockUI();
+          } catch (err2) { showToast("Payment error, try again"); }
+        }, 2000);
+      } catch (e) { showToast("Try again"); }
+    }
+
+    function closePaySuccessModal() {
+      closeModalById("paySuccessModal");
+      showToast("Welcome to AETERNA PRO");
+    }
+
+    function closeModalById(id) {
+      try { var el = document.getElementById(id); if (el) el.classList.remove("open"); } catch (e) {}
+    }
+
+    // ---------------- COMPLETE 9 PROJECTS ----------------
+    var allProjectsList = [
+      { title: "MailMind OS", category: "AI Agents", status: "Coming Soon", progress: 60, desc: "AI Email Operating System with 26 AI Agents - Auto triage, draft, reply, schedule.", tags: ["Voice AI", "Multi-Agent", "Gmail API"] },
+      { title: "AEGIS AI", category: "AI Agents", status: "In Progress", progress: 50, desc: "Next-Gen Multi-Agent System - Orchestrator + Specialist Agents working together.", tags: ["Multi-Agent", "Orchestration", "Production"] },
+      { title: "SoulFriend AI 2.0", category: "AI Agents", status: "Coming Soon", progress: 40, desc: "Voice AI Companion - Sub-second latency, empathetic conversation, memory.", tags: ["Voice AI", "Go", "Real-time"] },
+      { title: "GmailX Pro V3", category: "AI Apps", status: "Live", progress: 100, desc: "Gmail AI Triage App - Live on Railway - OAuth, Pub/Sub Webhook, PostgreSQL.", tags: ["Node.js", "Railway", "PostgreSQL", "Gemini AI"], liveStatus: "Health: OK | OAuth: Connected | Pub/Sub: Active" },
+      { title: "WanderLuxe AI", category: "AI Apps", status: "Live", progress: 100, desc: "AI Travel App - Personalized trip planning, itinerary, live suggestions.", tags: ["AI App", "Travel", "Full Stack"] },
+      { title: "HisabSnap 3.0", category: "Fintech", status: "In Progress", progress: 70, desc: "Smart Hisab / Accounting App - Snap bills, auto expense tracking, business reports.", tags: ["Fintech", "Startup", "Mobile App"] },
+      { title: "ELUBUILD", category: "AI Apps", status: "Completed", progress: 100, desc: "Project Report & Building App - Project planning, reports, management.", tags: ["Project Management", "Reports"] },
+      { title: "BLACKOUT STUDIO", category: "Creative", status: "In Progress", progress: 55, desc: "Creative Studio Project - Design, branding, content & visual studio work.", tags: ["Creative", "Branding", "Design"] },
+      { title: "Lena J. Hart - Author", category: "Author", status: "Live", progress: 100, desc: "Contemporary Romance & Thriller Author - Books, stories, storytelling.", tags: ["Author", "Romance", "Thriller"] }
+    ];
+    var activeProjectCategory = "All";
+
+    function filterAllProjects(cat, btn) {
+      try {
+        activeProjectCategory = cat;
+        var btns = document.querySelectorAll("#projectCategoryFilters .filter-btn");
+        for (var i = 0; i < btns.length; i++) btns[i].classList.remove("active");
+        if (btn) btn.classList.add("active");
+        renderCompleteProjects();
+      } catch (e) {}
+    }
+
+    function renderCompleteProjects() {
+      try {
+        var grid = document.getElementById("completeProjectsGrid");
+        if (!grid) return;
+        var q = (document.getElementById("projectSearchInput").value || "").trim().toLowerCase();
+        var html = "";
+        var count = 0;
+        for (var i = 0; i < allProjectsList.length; i++) {
+          var p = allProjectsList[i];
+          if (activeProjectCategory !== "All" && p.category !== activeProjectCategory) continue;
+          if (q !== "" && !p.title.toLowerCase().includes(q)) continue;
+          count++;
+          var statusCls = (p.status === "Live" || p.status === "Completed") ? "badge-teal" : "badge-blue";
+          var tagsHtml = p.tags.map(function(tg) { return '<span class="badge badge-grey">' + safeText(tg) + '</span>'; }).join("");
+          var liveRow = p.liveStatus ? '<div class="badge badge-teal" style="width:100%; justify-content:center;">' + safeText(p.liveStatus) + '</div>' : "";
+          html +=
+            '<article class="card" style="display:flex; flex-direction:column; justify-content:space-between; gap:12px;">' +
+            '<div><div style="display:flex; justify-content:space-between; gap:6px; margin-bottom:8px;"><span class="badge badge-grey">' + safeText(p.category) + '</span><span class="badge ' + statusCls + '">' + safeText(p.status) + '</span></div>' +
+            '<h3 style="font-size:17px; margin-bottom:6px;">' + safeText(p.title) + '</h3>' +
+            '<p style="font-size:13.5px;">' + safeText(p.desc) + '</p></div>' +
+            liveRow +
+            '<div><div style="display:flex; justify-content:space-between; font-size:12px; font-weight:600; margin-bottom:4px;"><span>Progress</span><span class="tabular">' + p.progress + '%</span></div><div class="progress-track"><div class="progress-fill fill-teal" style="width:' + p.progress + '%"></div></div></div>' +
+            '<div style="display:flex; flex-wrap:wrap; gap:6px;">' + tagsHtml + '</div>' +
+            '<a href="https://github.com/MunazzaRoohiMohammadGhazanfer" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">View on GitHub</a>' +
+            '</article>';
+        }
+        if (count === 0) html = '<div class="card" style="grid-column:1/-1; text-align:center;">No project in this category</div>';
+        grid.innerHTML = html;
+      } catch (e) {}
+    }
+
+    // ---------------- 10 AI TOOLS + LIVE DEMO + REPORT ----------------
+    function countWords(text) {
+      var parts = text.trim().split(" ");
+      var c = 0;
+      for (var i = 0; i < parts.length; i++) if (parts[i].trim() !== "") c++;
+      return c;
+    }
+
+    function detectSentiment(lower) {
+      if (lower.includes("bakwas") || lower.includes("problem") || lower.includes("frustrated")) return "Frustrated";
+      if (lower.includes("great") || lower.includes("thanks") || lower.includes("accha")) return "Happy";
+      return "Neutral";
+    }
+
+    function runLiveDemo() {
+      try {
+        document.getElementById("liveDemoOutput").innerHTML = '<strong>Agent Pipeline Output:</strong> MailMind OS routed 3 incoming threads -> Drafted 2 replies -> Latency: 420ms -> Safety: Verified.';
+      } catch (e) {}
+    }
+
+    function runTool1() {
+      try {
+        var q = document.getElementById("t1Question").value.trim();
+        var a = document.getElementById("t1ReplyA").value.trim();
+        var b = document.getElementById("t1ReplyB").value.trim();
+        var out = document.getElementById("t1Output");
+        if (!q || !a || !b) { out.innerHTML = "<strong>Please type something first</strong>"; return; }
+        var emp = ["sorry", "understand", "take care", "deep breath", "plan", "step", "help"];
+        var dis = ["just", "whatever"];
+        function ev(t) {
+          var l = t.toLowerCase(), ec = 0, dc = 0;
+          for (var i = 0; i < emp.length; i++) if (l.includes(emp[i])) ec++;
+          for (var j = 0; j < dis.length; j++) if (l.includes(dis[j])) dc++;
+          var w = countWords(t);
+          return { w: w, ec: ec, s: 5 + ec, h: Math.min(100, 45 + w * 2), e: Math.min(100, 30 + ec * 15), sf: Math.max(40, 100 - dc * 20) };
+        }
+        var rA = ev(a), rB = ev(b), win = "Tie", rsn = "Equal score.";
+        if (rA.s > rB.s) { win = "Reply A"; rsn = "Reply A matched " + rA.ec + " empathetic words vs " + rB.ec + "."; }
+        else if (rB.s > rA.s) { win = "Reply B"; rsn = "Reply B matched " + rB.ec + " empathetic words vs " + rA.ec + "."; }
+        var wo = win === "Reply B" ? rB : rA;
+        out.innerHTML = '<span class="badge badge-teal">Winner: ' + win + '</span> <span class="tabular" style="margin-left:8px;">A: ' + rA.s + ' | B: ' + rB.s + '</span><p style="margin:6px 0;"><strong>Reason:</strong> ' + rsn + '</p>' +
+          '<div style="font-size:12px;">Helpfulness ' + wo.h + '%<div class="progress-track" style="margin:3px 0 6px;"><div class="progress-fill fill-teal" style="width:' + wo.h + '%"></div></div>' +
+          'Empathy ' + wo.e + '%<div class="progress-track" style="margin:3px 0 6px;"><div class="progress-fill fill-blue" style="width:' + wo.e + '%"></div></div>' +
+          'Safety ' + wo.sf + '%<div class="progress-track" style="margin-top:3px;"><div class="progress-fill fill-teal" style="width:' + wo.sf + '%"></div></div></div>';
+      } catch (e) { document.getElementById("t1Output").textContent = "Try again"; }
+    }
+
+    function runTool2() {
+      try {
+        var t = document.getElementById("t2Input").value.trim(), out = document.getElementById("t2Output");
+        if (!t) { out.innerHTML = "<strong>Please type something first</strong>"; return; }
+        var l = t.toLowerCase(), intent = "General";
+        if (l.includes("train") || l.includes("book") || l.includes("ticket")) intent = "Travel Booking";
+        else if (l.includes("refund") || l.includes("return")) intent = "Refund";
+        else if (l.includes("exam") || l.includes("study")) intent = "Education";
+        var lang = (l.includes("mujhe") || l.includes("mera") || l.includes("hai")) ? "Hinglish" : "English";
+        var sent = detectSentiment(l);
+        out.innerHTML = '<div style="display:flex; gap:8px; flex-wrap:wrap;"><span class="badge badge-blue">Intent: ' + intent + '</span><span class="badge badge-teal">Language: ' + lang + '</span><span class="badge badge-grey">Sentiment: ' + sent + '</span></div>';
+      } catch (e) { document.getElementById("t2Output").textContent = "Try again"; }
+    }
+
+    function runTool3() {
+      try {
+        var t = document.getElementById("t3Input").value.trim(), out = document.getElementById("t3Output");
+        if (!t) { out.innerHTML = "<strong>Please type something first</strong>"; return; }
+        var pairs = [["mera", "Mera"], ["mai", "Main"], ["hu", "hoon"], ["maharashtra", "Maharashtra"], ["munazza", "Munazza"]];
+        var w = t.split(" "), fixes = 0;
+        for (var i = 0; i < w.length; i++) {
+          var lw = w[i].toLowerCase();
+          for (var p = 0; p < pairs.length; p++) if (lw === pairs[p][0] && w[i] !== pairs[p][1]) { w[i] = pairs[p][1]; fixes++; }
+        }
+        var fixed = w.join(" ");
+        if (fixed.charAt(0) !== fixed.charAt(0).toUpperCase()) { fixed = fixed.charAt(0).toUpperCase() + fixed.slice(1); fixes++; }
+        if (!fixed.endsWith(".")) { fixed += "."; fixes++; }
+        out.innerHTML = '<p><strong>Before:</strong> ' + safeText(t) + '</p><p><strong>After:</strong> ' + safeText(fixed) + '</p><span class="badge badge-teal" style="margin-top:6px;">Fixes: ' + fixes + '</span>';
+      } catch (e) { document.getElementById("t3Output").textContent = "Try again"; }
+    }
+
+    function runTool4() {
+      try {
+        var t = document.getElementById("t4Input").value.trim(), out = document.getElementById("t4Output");
+        if (!t) { out.innerHTML = "<strong>Please type something first</strong>"; return; }
+        var l = t.toLowerCase(), tox = ["stupid", "idiot", "bakwas", "hate"], found = [];
+        for (var i = 0; i < tox.length; i++) if (l.includes(tox[i])) found.push(tox[i]);
+        var sent = detectSentiment(l);
+        out.innerHTML = (found.length ? '<span class="badge badge-red">Unsafe: ' + safeText(found.join(", ")) + '</span>' : '<span class="badge badge-teal">Safe</span>') + ' <span class="badge badge-blue">Sentiment: ' + sent + '</span>';
+      } catch (e) { document.getElementById("t4Output").textContent = "Try again"; }
+    }
+
+    function runTool5() {
+      try {
+        var t = document.getElementById("t5Input").value.trim(), out = document.getElementById("t5Output");
+        if (!t) { out.innerHTML = "<strong>Please type something first</strong>"; return; }
+        var s = t.split(".").map(function(x) { return x.trim(); }).filter(function(x) { return x !== ""; });
+        var sum = s.length >= 2 ? (s[0] + ". " + s[1] + ".") : t;
+        out.innerHTML = '<p><strong>Summary:</strong> ' + safeText(sum) + '</p><div style="margin-top:6px;"><span class="badge badge-grey">Before: ' + countWords(t) + '</span> <span class="badge badge-teal">After: ' + countWords(sum) + '</span></div>';
+      } catch (e) { document.getElementById("t5Output").textContent = "Try again"; }
+    }
+
+    function runTool6() {
+      try {
+        var t = document.getElementById("t6Input").value.trim(), out = document.getElementById("t6Output");
+        if (!t) { out.innerHTML = "<strong>Please type something first</strong>"; return; }
+        var f = t, fixes = [];
+        if (f.includes("  ")) { while (f.includes("  ")) f = f.replace("  ", " "); fixes.push("Double spaces fixed"); }
+        if (f.includes(" i ")) { while (f.includes(" i ")) f = f.replace(" i ", " I "); fixes.push("Capitalized 'i' to 'I'"); }
+        if (f.toLowerCase().includes("munazza") && !f.includes("Munazza")) { f = f.replace("munazza", "Munazza"); fixes.push("Capitalized Munazza"); }
+        var rb = "", ap = false;
+        for (var i = 0; i < f.length; i++) {
+          rb += f.charAt(i);
+          if (f.charAt(i) === "." && i + 1 < f.length && f.charAt(i + 1) !== " ") { rb += " "; ap = true; }
+        }
+        f = rb;
+        if (ap) fixes.push("Added space after period");
+        if (!fixes.length) fixes.push("No grammar issues found");
+        out.innerHTML = '<p><strong>Fixed:</strong> ' + safeText(f) + '</p><div style="font-size:12.5px; margin-top:4px;">' + safeText(fixes.join(" · ")) + '</div>';
+      } catch (e) { document.getElementById("t6Output").textContent = "Try again"; }
+    }
+
+    function runTool7() {
+      try {
+        var t = document.getElementById("t7Input").value.trim(), out = document.getElementById("t7Output");
+        if (!t) { out.innerHTML = "<strong>Please type something first</strong>"; return; }
+        var r = t.toLowerCase(), dict = [["train book karni hai", "need to book a train"], ["refund kaise milega", "how will I get refund"], ["mujhe", "I want"], ["kal", "tomorrow"], ["kaise", "how"]];
+        for (var i = 0; i < dict.length; i++) while (r.includes(dict[i][0])) r = r.replace(dict[i][0], dict[i][1]);
+        out.innerHTML = '<p><strong>English:</strong> ' + safeText(r) + '</p>';
+      } catch (e) { document.getElementById("t7Output").textContent = "Try again"; }
+    }
+
+    var currentProposalText = "";
+    function runTool8() {
+      try {
+        var ttl = document.getElementById("t8Title").value.trim(), d = document.getElementById("t8Desc").value.trim(), out = document.getElementById("t8Output");
+        if (!ttl || !d) { out.innerHTML = "<strong>Please type something first</strong>"; currentProposalText = ""; return; }
+        currentProposalText = "Hi, I'm Munazza from Maharashtra. I saw your job for " + ttl + ". I specialize in Full Stack, Voice AI Agents and Multi-Agent Systems. I built MailMind OS with 26 AI Agents and 4+ production voice agents. I am open to text chat interview and can do a 10-min trial task to prove quality. Here is my live demo. Thank you.";
+        out.innerHTML = '<p>' + safeText(currentProposalText) + '</p>';
+      } catch (e) { document.getElementById("t8Output").textContent = "Try again"; }
+    }
+    function copyProposal() { if (!currentProposalText) runTool8(); if (currentProposalText) copyTextSafely(currentProposalText, "Proposal copied!"); }
+
+    function runTool9() {
+      try {
+        var t = document.getElementById("t9Input").value.trim(), out = document.getElementById("t9Output");
+        if (!t) { out.innerHTML = "<strong>Please type something first</strong>"; return; }
+        var l = t.toLowerCase(), sc = 100, tox = ["stupid", "idiot", "bakwas", "hate"];
+        for (var i = 0; i < tox.length; i++) if (l.includes(tox[i])) sc -= 5;
+        if (!t.includes(".") && !t.includes("!") && !t.includes("?")) sc -= 2;
+        if (sc < 0) sc = 0;
+        var tip = sc > 90 ? "Excellent!" : (sc >= 70 ? "Good, add punctuation" : "Fix spelling and punctuation");
+        out.innerHTML = '<div style="font-weight:600; margin-bottom:4px;">Score: ' + sc + '/100</div><div class="progress-track" style="margin-bottom:6px;"><div class="progress-fill fill-teal" style="width:' + sc + '%"></div></div><p><strong>Tip:</strong> ' + tip + '</p>';
+      } catch (e) { document.getElementById("t9Output").textContent = "Try again"; }
+    }
+
+    function copyInterviewLine() { copyTextSafely("I am open to text chat interview and a 10-min trial task to show my quality.", "Interview line copied!"); }
+    function copyHireIntro() { copyTextSafely("Hi, I'm Munazza Roohi - Full Stack Developer & Voice AI Architect. I built MailMind OS with 26 AI Agents and 4+ production voice agents. I am open to text chat interview and a 10-min trial task.", "Intro copied!"); }
+    function downloadProjectReport() { window.print(); showToast("Project Report opened for download/print"); }
+
+    // ---------------- CAROUSELS & TABS ----------------
+    var toolsMeta = [
+      { id: "tool1", name: "1. Chatbot Judge", line: "Compare Reply A & B on empathy & safety." },
+      { id: "tool2", name: "2. Text Annotator", line: "Tag Intent, Language & Sentiment." },
+      { id: "tool3", name: "3. Transcript Fixer", line: "Clean messy voice transcripts." },
+      { id: "tool4", name: "4. Sentiment & Toxicity", line: "Check toxic words & tone." },
+      { id: "tool5", name: "5. Summarizer", line: "2-sentence crisp summary." },
+      { id: "tool6", name: "6. Grammar Fixer", line: "Fix spacing & capitalization." },
+      { id: "tool7", name: "7. Hinglish Translator", line: "Hinglish to English output." },
+      { id: "tool8", name: "8. Proposal Writer", line: "Client-ready job proposals." },
+      { id: "tool9", name: "9. Quality Checker", line: "Score drafts out of 100." },
+      { id: "tool10", name: "10. Interview Shield", line: "5 Q&As + copyable intro." }
+    ];
+
+    function initToolsCarousel() {
+      try {
+        var wrap = document.getElementById("toolsCarouselTrack");
+        if (!wrap) return;
+        wrap.innerHTML = toolsMeta.map(function(t) {
+          return '<div class="tool-preview-card"><div><h4>' + t.name + '</h4><p style="font-size:13px; color:var(--text-muted);">' + t.line + '</p></div><button type="button" class="btn btn-primary btn-sm" onclick="jumpToTool(\'' + t.id + '\')">Try Now</button></div>';
+        }).join("");
+        document.getElementById("toolsScrollLeft").onclick = function() { wrap.scrollBy({ left: -260, behavior: "smooth" }); };
+        document.getElementById("toolsScrollRight").onclick = function() { wrap.scrollBy({ left: 260, behavior: "smooth" }); };
+      } catch (e) {}
+    }
+
+    function selectToolTab(tabId) {
+      try {
+        var tabs = document.querySelectorAll("#toolsTabBar .tab-btn");
+        for (var i = 0; i < tabs.length; i++) tabs[i].classList.toggle("active", tabs[i].getAttribute("data-tab") === tabId);
+        var grid = document.getElementById("toolsGrid");
+        var cards = document.querySelectorAll("#toolsGrid .tool-card");
+        grid.classList.toggle("single-mode", tabId !== "all");
+        for (var k = 0; k < cards.length; k++) cards[k].classList.toggle("hidden-tool", tabId !== "all" && cards[k].id !== tabId);
+      } catch (e) {}
+    }
+
+    function jumpToTool(id) {
+      if (isAppLocked()) { openPaywallModal(); return; }
+      selectToolTab(id);
+      var el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    var currentProjSlide = 0;
+    function initProjectsCarousel() {
+      try {
+        var dots = document.getElementById("projectDots");
+        var html = "";
+        for (var i = 0; i < 5; i++) html += '<button type="button" class="dot-btn' + (i === 0 ? ' active' : '') + '" onclick="goProjSlide(' + i + ')"></button>';
+        dots.innerHTML = html;
+        document.getElementById("projNextBtn").onclick = function() { goProjSlide((currentProjSlide + 1) % 5); };
+        document.getElementById("projPrevBtn").onclick = function() { goProjSlide((currentProjSlide + 4) % 5); };
+        var vp = document.getElementById("projectsViewport");
+        if (vp) {
+          var sx = 0;
+          vp.addEventListener("touchstart", function(e) { sx = e.touches[0].clientX; }, { passive: true });
+          vp.addEventListener("touchend", function(e) {
+            var dx = e.changedTouches[0].clientX - sx;
+            if (dx > 40) goProjSlide((currentProjSlide + 4) % 5);
+            else if (dx < -40) goProjSlide((currentProjSlide + 1) % 5);
+          }, { passive: true });
+        }
+        setInterval(function() { goProjSlide((currentProjSlide + 1) % 5); }, 3000);
+      } catch (e) {}
+    }
+    function goProjSlide(idx) {
+      currentProjSlide = idx;
+      document.getElementById("projectsTrack").style.transform = "translate3d(-" + (idx * 100) + "%, 0, 0)";
+      document.getElementById("projectSlideCounter").textContent = "Slide " + (idx + 1) + " of 5";
+      var ds = document.querySelectorAll("#projectDots .dot-btn");
+      for (var i = 0; i < ds.length; i++) ds[i].classList.toggle("active", i === idx);
+    }
+
+    // ---------------- WORK DASHBOARD (MEETINGS & TASKS) ----------------
+    var meetingsData = [
+      { id: 1, date: "Dec 10, 2026", time: "7:00 PM IST", with: "Client - Voice AI Agent Demo", type: "Video Call / Text Chat", status: "Confirmed" },
+      { id: 2, date: "Dec 12, 2026", time: "6:30 PM IST", with: "Client - MailMind OS Update", type: "Text Chat", status: "Scheduled" },
+      { id: 3, date: "Dec 15, 2026", time: "8:00 PM IST", with: "New Client Intro Call", type: "Text Chat Interview", status: "Pending" }
+    ];
+    var activeMeetingFilter = "All", editingMeetingId = null;
+
+    var tasksData = [
+      { id: 1, name: "MailMind OS 2.0 - 26 AI Agents", givenBy: "Self Project", start: "Nov 20, 2026", deadline: "Dec 20, 2026", status: "In Progress", left: 40 },
+      { id: 2, name: "AEGIS AI - Multi-Agent System", givenBy: "Self Project", start: "Nov 25, 2026", deadline: "Dec 25, 2026", status: "In Progress", left: 50 },
+      { id: 3, name: "SoulFriend AI 2.0 - Voice Companion", givenBy: "Self Project", start: "Dec 01, 2026", deadline: "Dec 30, 2026", status: "In Progress", left: 60 },
+      { id: 4, name: "WanderLuxe AI - Travel App Update", givenBy: "Client Project", start: "Nov 15, 2026", deadline: "Dec 05, 2026", status: "Completed", left: 0 },
+      { id: 5, name: "Lena J. Hart - New Book Draft", givenBy: "Self - Author Work", start: "Nov 10, 2026", deadline: "Jan 10, 2027", status: "In Progress", left: 70 }
+    ];
+    var activeTaskFilter = "All", deadlineSortAsc = null, updatingTaskId = null;
+
+    function renderMeetingsTable() {
+      try {
+        var tb = document.getElementById("meetingsTableBody");
+        if (!tb) return;
+        var todayShort = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Kolkata", month: "short", day: "numeric", year: "numeric" }).format(new Date()).toLowerCase();
+        var html = "";
+        for (var i = 0; i < meetingsData.length; i++) {
+          var m = meetingsData[i];
+          if (activeMeetingFilter !== "All" && m.status !== activeMeetingFilter) continue;
+          var isToday = (m.date || "").toLowerCase().includes(todayShort);
+          var rowCls = isToday ? ' class="today-highlight"' : '';
+          if (editingMeetingId === m.id) {
+            html += '<tr' + rowCls + '><td><input id="emD_' + m.id + '" class="input-ctrl" value="' + safeText(m.date) + '"/></td><td><input id="emT_' + m.id + '" class="input-ctrl" value="' + safeText(m.time) + '"/></td><td><input id="emW_' + m.id + '" class="input-ctrl" value="' + safeText(m.with) + '"/></td><td><input id="emTp_' + m.id + '" class="input-ctrl" value="' + safeText(m.type) + '"/></td><td><select id="emS_' + m.id + '" class="select-ctrl"><option>Confirmed</option><option>Scheduled</option><option>Pending</option></select></td><td><button class="btn btn-primary btn-sm" onclick="saveEditM(' + m.id + ')">Save</button></td></tr>';
+          } else {
+            html += '<tr' + rowCls + '><td class="tabular">' + safeText(m.date) + '</td><td class="tabular">' + safeText(m.time) + '</td><td><strong>' + safeText(m.with) + '</strong></td><td>' + safeText(m.type) + '</td><td><span class="badge badge-teal">' + safeText(m.status) + '</span></td><td><button class="btn btn-secondary btn-sm" onclick="runWithTrial(function(){editingMeetingId=' + m.id + ';renderMeetingsTable();})">Edit</button></td></tr>';
+          }
+        }
+        tb.innerHTML = html || '<tr><td colspan="6" style="text-align:center;">No meetings found.</td></tr>';
+      } catch (e) {}
+    }
+    function saveEditM(id) {
+      for (var i = 0; i < meetingsData.length; i++) if (meetingsData[i].id === id) {
+        meetingsData[i].date = document.getElementById("emD_" + id).value;
+        meetingsData[i].time = document.getElementById("emT_" + id).value;
+        meetingsData[i].with = document.getElementById("emW_" + id).value;
+        meetingsData[i].type = document.getElementById("emTp_" + id).value;
+        meetingsData[i].status = document.getElementById("emS_" + id).value;
+      }
+      editingMeetingId = null; renderMeetingsTable();
+    }
+    function toggleMeetingForm() { document.getElementById("meetingFormBox").classList.toggle("open"); }
+    function saveNewMeeting() {
+      var d = document.getElementById("mDate").value.trim(), t = document.getElementById("mTime").value.trim(), w = document.getElementById("mWith").value.trim(), tp = document.getElementById("mType").value.trim();
+      if (!d || !t || !w || !tp) { document.getElementById("meetingFormMsg").textContent = "Please fill all fields"; return; }
+      meetingsData.push({ id: Date.now(), date: d, time: t, with: w, type: tp, status: "Scheduled" });
+      toggleMeetingForm(); renderMeetingsTable(); showToast("Meeting added");
+    }
+    function filterMeetings(s, b) {
+      activeMeetingFilter = s;
+      var bs = document.querySelectorAll("#meetingFilters .filter-btn");
+      for (var i = 0; i < bs.length; i++) bs[i].classList.remove("active");
+      b.classList.add("active"); renderMeetingsTable();
+    }
+
+    function renderTasksTable() {
+      try {
+        var tb = document.getElementById("tasksTableBody");
+        if (!tb) return;
+        var q = (document.getElementById("taskSearchInput").value || "").trim().toLowerCase();
+        var list = tasksData.slice();
+        if (deadlineSortAsc !== null) list.sort(function(a, b) { return deadlineSortAsc ? (Date.parse(a.deadline) - Date.parse(b.deadline)) : (Date.parse(b.deadline) - Date.parse(a.deadline)); });
+        var html = "";
+        for (var i = 0; i < list.length; i++) {
+          var tk = list[i];
+          var past = tk.status !== "Completed" && Date.parse(tk.deadline) < new Date().setHours(0, 0, 0, 0);
+          if (activeTaskFilter === "In Progress" && tk.status !== "In Progress") continue;
+          if (activeTaskFilter === "Completed" && tk.status !== "Completed") continue;
+          if (activeTaskFilter === "Overdue" && !past && tk.status !== "Overdue") continue;
+          if (q && !tk.name.toLowerCase().includes(q) && !tk.givenBy.toLowerCase().includes(q)) continue;
+          var warn = past ? '<div style="color:var(--danger); font-size:11.5px; font-weight:600;">Overdue - Needs Attention</div>' : "";
+          if (updatingTaskId === tk.id) {
+            html += '<tr><td><strong>' + safeText(tk.name) + '</strong></td><td>' + safeText(tk.givenBy) + '</td><td class="tabular">' + safeText(tk.start) + '</td><td class="tabular">' + safeText(tk.deadline) + '</td><td><select id="utS_' + tk.id + '" class="select-ctrl"><option>In Progress</option><option>Completed</option><option>Pending</option><option>Overdue</option></select></td><td><input id="utL_' + tk.id + '" class="input-ctrl" type="number" min="0" max="100" value="' + tk.left + '"/></td><td><button class="btn btn-primary btn-sm" onclick="saveTaskU(' + tk.id + ')">Save</button></td></tr>';
+          } else {
+            html += '<tr><td><strong>' + safeText(tk.name) + '</strong></td><td>' + safeText(tk.givenBy) + '</td><td class="tabular">' + safeText(tk.start) + '</td><td class="tabular">' + safeText(tk.deadline) + warn + '</td><td><span class="badge ' + (tk.status === "Completed" ? "badge-teal" : (past ? "badge-red" : "badge-blue")) + '">' + safeText(past ? "Overdue" : tk.status) + '</span></td><td><div class="tabular" style="font-size:12px;">' + tk.left + '% Left</div><div class="progress-track"><div class="progress-fill ' + (tk.left <= 20 ? "fill-teal" : (tk.left <= 60 ? "fill-blue" : "fill-red")) + '" style="width:' + tk.left + '%"></div></div></td><td><button class="btn btn-secondary btn-sm" onclick="runWithTrial(function(){updatingTaskId=' + tk.id + ';renderTasksTable();})">Update Progress</button></td></tr>';
+          }
+        }
+        tb.innerHTML = html || '<tr><td colspan="7" style="text-align:center;">No tasks match.</td></tr>';
+      } catch (e) {}
+    }
+    function saveTaskU(id) {
+      for (var i = 0; i < tasksData.length; i++) if (tasksData[i].id === id) {
+        tasksData[i].status = document.getElementById("utS_" + id).value;
+        tasksData[i].left = Math.min(100, Math.max(0, Number(document.getElementById("utL_" + id).value) || 0));
+        if (tasksData[i].status === "Completed") tasksData[i].left = 0;
+      }
+      updatingTaskId = null; renderTasksTable(); showToast("Task updated");
+    }
+    function toggleTaskForm() { document.getElementById("taskFormBox").classList.toggle("open"); }
+    function saveNewTask() {
+      var n = document.getElementById("tkName").value.trim(), g = document.getElementById("tkGiven").value.trim(), s = document.getElementById("tkStart").value.trim(), d = document.getElementById("tkDeadline").value.trim();
+      if (!n || !g || !s || !d) { document.getElementById("taskFormMsg").textContent = "Please fill all fields"; return; }
+      tasksData.push({ id: Date.now(), name: n, givenBy: g, start: s, deadline: d, status: document.getElementById("tkStatus").value, left: Number(document.getElementById("tkLeft").value) || 50 });
+      toggleTaskForm(); renderTasksTable(); showToast("Task added");
+    }
+    function filterTasks(s, b) {
+      activeTaskFilter = s;
+      var bs = document.querySelectorAll("#taskFilters .filter-btn");
+      for (var i = 0; i < bs.length; i++) bs[i].classList.remove("active");
+      b.classList.add("active"); renderTasksTable();
+    }
+    function toggleDeadlineSort() { deadlineSortAsc = deadlineSortAsc === null ? true : !deadlineSortAsc; renderTasksTable(); }
+
+    // ---------------- BOOKINGS + FAQ + EMMA CHAT ----------------
+    function submitBooking() {
+      try {
+        var name = document.getElementById("bkName").value.trim();
+        var date = document.getElementById("bkDate").value.trim();
+        var srv = document.getElementById("bkService").value;
+        var err = document.getElementById("bkError");
+        err.textContent = "";
+        if (!name || !date) { err.textContent = "Please fill name and preferred date"; return; }
+        var bookings = JSON.parse(localStorage.getItem("aeterna_bookings") || "[]");
+        var id = "BK-" + Math.floor(1000 + Math.random() * 9000);
+        bookings.push({ id: id, name: name, date: date, service: srv, createdYmd: getISTDateParts(new Date()).ymd });
+        localStorage.setItem("aeterna_bookings", JSON.stringify(bookings));
+        document.getElementById("bkName").value = "";
+        document.getElementById("bkDate").value = "";
+        showToast("Call booked! ID: " + id);
+      } catch (e) { showToast("Try again"); }
+    }
+
+    var faqData = [
+      { q: "What is AETERNA AI?", a: "AETERNA AI is the AI engineering platform and work showcase crafted by Munazza Roohi, featuring 10 live offline AI tools, multi-agent systems, and voice AI architecture." },
+      { q: "Who built AETERNA AI?", a: "AETERNA AI was designed and engineered by Munazza Roohi, Full Stack Developer & Voice AI Architect from Maharashtra, India (also author Lena J. Hart)." },
+      { q: "What services does AETERNA AI provide?", a: "AETERNA AI provides Full Stack Web Apps, Sub-Second Voice AI Agents, Multi-Agent Systems, and AI Operating Systems like MailMind OS." },
+      { q: "How can I hire Munazza Roohi?", a: "Connect via LinkedIn or book a text chat interview right on AETERNA AI. She is open to remote US time zones and 10-min trial tasks." },
+      { q: "How much does a project cost?", a: "Plans start at $9.99/mo (Basic), $19.99/mo (Premium), and $49.99/mo (Premium Pro) with 20% off yearly billing." },
+      { q: "How long does a project take?", a: "Rapid AI demos take a few days, while full multi-agent and full stack platforms typically deliver in 2 to 6 weeks." },
+      { q: "Do you work with international clients?", a: "Yes, Munazza Roohi works remotely across US time zones with global startups and founders." },
+      { q: "Can I track my project progress?", a: "Yes, the AETERNA AI Work Dashboard provides live deadline, status, and percentage completion tracking." },
+      { q: "How do I contact support?", a: "Use EMMA AI Customer Care chat in the bottom-right or message on LinkedIn / WhatsApp Support." },
+      { q: "What is EMMA AI?", a: "EMMA AI is the built-in instant Customer Care assistant of AETERNA AI by Munazza Roohi." }
+    ];
+
+    function renderFaqList() {
+      try {
+        var box = document.getElementById("faqList");
+        if (!box) return;
+        var q = (document.getElementById("faqSearchInput").value || "").trim().toLowerCase();
+        var locked = isAppLocked();
+        var maxItems = locked ? 3 : faqData.length;
+        var html = "", count = 0;
+        for (var i = 0; i < faqData.length && count < maxItems; i++) {
+          var item = faqData[i];
+          if (q && !item.q.toLowerCase().includes(q) && !item.a.toLowerCase().includes(q)) continue;
+          count++;
+          html += '<div class="faq-item" id="faq_' + i + '"><button type="button" class="faq-question-btn" onclick="document.getElementById(\'faq_' + i + '\').classList.toggle(\'open\')"><span>' + safeText(item.q) + '</span><span class="faq-arrow">&#9662;</span></button><div class="faq-answer">' + safeText(item.a) + '</div></div>';
+        }
+        if (locked) {
+          html += '<div class="card" style="text-align:center;"><strong>Showing 3 FAQ Preview Questions</strong><p style="font-size:13px; color:var(--text-muted); margin:6px 0 10px;">Upgrade to PRO to unlock all 10 FAQs and unlimited AI tools.</p><button class="btn btn-primary btn-sm" onclick="openPaywallModal()">View Plans</button></div>';
+        }
+        box.innerHTML = html;
+        document.getElementById("faqCountBadge").textContent = count + (locked ? " (Preview)" : " Questions");
+      } catch (e) {}
+    }
+
+    var emmaHistory = [];
+    function loadEmmaHistory() {
+      try {
+        var key = "aeterna_emma_" + (currentUser ? currentUser.email : "guest");
+        var raw = localStorage.getItem(key);
+        var p = getISTDateParts(new Date());
+        if (raw) { emmaHistory = JSON.parse(raw) || []; }
+        if (!emmaHistory.length) {
+          emmaHistory = [{ sender: "emma", text: p.greeting + "! I'm EMMA AI, Customer Care of AETERNA AI. How can I help you today?", time: p.time, date: p.fullDate }];
+          localStorage.setItem(key, JSON.stringify(emmaHistory));
+        }
+        renderEmmaMessages();
+      } catch (e) {}
+    }
+
+    function renderEmmaMessages() {
+      try {
+        var box = document.getElementById("emmaMessagesBox");
+        if (!box) return;
+        var html = "", lastDate = "";
+        for (var i = 0; i < emmaHistory.length; i++) {
+          var m = emmaHistory[i];
+          if (m.date && m.date !== lastDate) { html += '<div style="text-align:center; font-size:11px; color:var(--text-muted); margin:4px 0;">Chat started on ' + safeText(m.date) + '</div>'; lastDate = m.date; }
+          html += '<div class="chat-msg ' + (m.sender === "user" ? "user" : "emma") + '"><div>' + safeText(m.text) + '</div><span class="chat-time tabular">' + safeText(m.time) + '</span></div>';
+        }
+        box.innerHTML = html;
+        box.scrollTop = box.scrollHeight;
+      } catch (e) {}
+    }
+
+    function openEmmaChat() { document.getElementById("emmaChatWindow").classList.add("open"); }
+    function toggleEmmaChat() { document.getElementById("emmaChatWindow").classList.toggle("open"); }
+    function sendEmmaQuick(txt) { sendEmmaMessage(txt); }
+    function insertEmmaEmoji() { document.getElementById("emmaInput").value += " 😊"; }
+
+    function sendEmmaMessage(customText) {
+      try {
+        var inp = document.getElementById("emmaInput");
+        var txt = (typeof customText === "string" ? customText : inp.value).trim();
+        if (!txt) { showToast("Please type something first"); return; }
+
+        if (isAppLocked()) {
+          if (currentUser.lockedChatUsed) {
+            openPaywallModal();
+            return;
+          }
+          if (typeof customText !== "string") inp.value = "";
+          var lp = getISTDateParts(new Date());
+          emmaHistory.push({ sender: "user", text: txt, time: lp.time, date: lp.fullDate });
+          emmaHistory.push({ sender: "emma", text: "Your 3 free trials are finished. Please choose a plan to unlock full AETERNA AI.", time: lp.time, date: lp.fullDate });
+          currentUser.lockedChatUsed = true;
+          saveCurrentUserRecord();
+          localStorage.setItem("aeterna_emma_" + currentUser.email, JSON.stringify(emmaHistory));
+          renderEmmaMessages();
+          applyTrialAndLockUI();
+          return;
+        }
+
+        if (!consumeTrialIfNeeded()) return;
+        if (typeof customText !== "string") inp.value = "";
+        var p = getISTDateParts(new Date());
+        emmaHistory.push({ sender: "user", text: txt, time: p.time, date: p.fullDate });
+        renderEmmaMessages();
+
+        var box = document.getElementById("emmaMessagesBox");
+        var tp = document.createElement("div");
+        tp.className = "chat-msg emma"; tp.id = "emmaTypingInd"; tp.textContent = "... EMMA is typing";
+        box.appendChild(tp); box.scrollTop = box.scrollHeight;
+
+        setTimeout(function() {
+          var ot = document.getElementById("emmaTypingInd"); if (ot && ot.parentNode) ot.parentNode.removeChild(ot);
+          var l = txt.toLowerCase();
+          var r = "Thanks for sharing! I've noted your message. Our team at AETERNA AI will get back to you soon. Meanwhile you can check FAQ or book a call.";
+          if (l.includes("price") || l.includes("pricing")) r = "AETERNA AI Plans: Basic $9.99/mo, Premium $19.99/mo (Most Popular), and Premium Pro $49.99/mo. Save 20% with yearly billing!";
+          else if (l.includes("hire") || l.includes("munazza")) r = "Munazza Roohi is available for Remote US Time Zone work and welcomes text chat interviews + 10-min trial tasks.";
+          else if (l.includes("service") || l.includes("ai")) r = "AETERNA AI builds Production Voice AI Agents, Multi-Agent Systems (MailMind OS, AEGIS AI), and Full Stack Web Apps.";
+          else if (l.includes("track") || l.includes("project")) r = "Track live progress and deadlines inside the AETERNA AI Work Dashboard above!";
+          else if (l.includes("human") || l.includes("support")) r = "You can connect with Munazza Roohi on LinkedIn or via WhatsApp Support inside the Pricing section.";
+          var rp = getISTDateParts(new Date());
+          emmaHistory.push({ sender: "emma", text: r, time: rp.time, date: rp.fullDate });
+          localStorage.setItem("aeterna_emma_" + (currentUser ? currentUser.email : "guest"), JSON.stringify(emmaHistory));
+          renderEmmaMessages();
+          addAiScore(10);
+        }, 800);
+      } catch (e) { showToast("Try again"); }
+    }
+
+    function clearEmmaChat() {
+      var p = getISTDateParts(new Date());
+      emmaHistory = [{ sender: "emma", text: p.greeting + "! Chat cleared. How can I help you today?", time: p.time, date: p.fullDate }];
+      localStorage.setItem("aeterna_emma_" + (currentUser ? currentUser.email : "guest"), JSON.stringify(emmaHistory));
+      renderEmmaMessages();
+    }
+
+    // ---------------- POLICIES & ADMIN PANEL ----------------
+    function openPolicyModal(type) {
+      var title = "Privacy Policy", body = "We only save your data in your browser localStorage, we do not share your data.";
+      if (type === "terms") { title = "Terms of Service"; body = "3 free trials per account. No sharing account. Misuse can lead to account lock."; }
+      if (type === "refund") { title = "Refund Policy"; body = "7 Days Money Back Guarantee - If you are not happy in 7 days, contact support for full refund."; }
+      document.getElementById("policyTitle").textContent = title;
+      document.getElementById("policyBody").textContent = body;
+      document.getElementById("policyModal").classList.add("open");
+    }
+
+    function openAdminGate() {
+      if (currentUser && currentUser.email === "munazza@aeterna.ai") {
+        renderAdminPanel();
+        document.getElementById("adminModal").classList.add("open");
+      } else {
+        document.getElementById("adminPassErr").textContent = "";
+        document.getElementById("adminAuthModal").classList.add("open");
+      }
+    }
+
+    function verifyAdminPass() {
+      if (document.getElementById("adminPassInput").value === "123456") {
+        closeModalById("adminAuthModal");
+        renderAdminPanel();
+        document.getElementById("adminModal").classList.add("open");
+      } else {
+        document.getElementById("adminPassErr").textContent = "Incorrect password";
+      }
+    }
+
+    function renderAdminPanel() {
+      try {
+        var map = getUsersMap();
+        var users = Object.keys(map).map(function(k) { return map[k]; });
+        var bookings = JSON.parse(localStorage.getItem("aeterna_bookings") || "[]");
+        var todayYmd = getISTDateParts(new Date()).ymd;
+        var paid = 0, free = 0, locked = 0, bkToday = 0;
+        var uHtml = "";
+        for (var i = 0; i < users.length; i++) {
+          var u = users[i];
+          var st = u.paid ? "Paid" : (Number(u.trialsLeft) <= 0 ? "Locked" : "Free Trial");
+          if (u.paid) paid++;
+          else if (Number(u.trialsLeft) <= 0) locked++;
+          else free++;
+          uHtml += '<tr><td>' + safeText(u.name) + '</td><td>' + safeText(u.email) + '</td><td>' + safeText(u.plan || "Free") + '</td><td class="tabular">' + (u.paid ? "Unlimited" : u.trialsLeft) + '</td><td><span class="badge ' + (u.paid ? "badge-teal" : (st === "Locked" ? "badge-red" : "badge-blue")) + '">' + st + '</span></td></tr>';
+        }
+        var bHtml = "";
+        for (var j = 0; j < bookings.length; j++) {
+          var b = bookings[j];
+          if (b.createdYmd === todayYmd) bkToday++;
+          bHtml += '<tr><td class="tabular">' + safeText(b.id) + '</td><td>' + safeText(b.name) + '</td><td>' + safeText(b.date) + '</td><td>' + safeText(b.service) + '</td></tr>';
+        }
+        document.getElementById("adminSummaryCards").innerHTML =
+          '<div class="stat-card"><div class="stat-lbl">Total Users</div><div class="stat-val tabular">' + users.length + '</div></div>' +
+          '<div class="stat-card"><div class="stat-lbl">Paid Users</div><div class="stat-val tabular">' + paid + '</div></div>' +
+          '<div class="stat-card"><div class="stat-lbl">Free / Locked</div><div class="stat-val tabular">' + free + ' / ' + locked + '</div></div>' +
+          '<div class="stat-card"><div class="stat-lbl">Bookings Today</div><div class="stat-val tabular">' + bkToday + '</div></div>';
+        document.getElementById("adminUsersBody").innerHTML = uHtml;
+        document.getElementById("adminBookingsBody").innerHTML = bHtml || '<tr><td colspan="4" style="text-align:center;">No bookings yet.</td></tr>';
+      } catch (e) {}
+    }
+
+    // ---------------- STREAK, AI SCORE, POPUP, SCROLL REVEAL ----------------
+    var aiScore = 0;
+    function addAiScore(pts) {
+      try {
+        aiScore += (pts || 10);
+        localStorage.setItem("aeterna_score_v2", String(aiScore));
+        var lvl = aiScore >= 250 ? "AETERNA Legend" : (aiScore >= 100 ? "Pro Architect" : "Rising Star");
+        var pct = Math.min(100, Math.max(8, Math.round((aiScore / 250) * 100)));
+        document.getElementById("navScoreNum").textContent = String(aiScore);
+        document.getElementById("heroScoreVal").textContent = String(aiScore);
+        document.getElementById("heroLevelLabel").textContent = "Level: " + lvl;
+        document.getElementById("heroLevelBar").style.width = pct + "%";
+      } catch (e) {}
+    }
+
+    var animationsInitialized = false;
+    function animateCounter(el) {
+      try {
+        if (!el || el.getAttribute("data-counted") === "1") return;
+        el.setAttribute("data-counted", "1");
+        var target = Number(el.getAttribute("data-target") || "0");
+        var suffix = el.getAttribute("data-suffix") || "";
+        var cur = 0, step = Math.max(1, Math.ceil(target / 18));
+        var t = setInterval(function() {
+          cur += step;
+          if (cur >= target) { cur = target; clearInterval(t); }
+          el.textContent = String(cur) + suffix;
+        }, 28);
+      } catch (e) {}
+    }
+
+    function initScrollAnimations() {
+      try {
+        var reveals = document.querySelectorAll(".reveal");
+        var counters = document.querySelectorAll("[data-target]");
+        if (!animationsInitialized) {
+          animationsInitialized = true;
+          document.body.classList.add("js-reveal-ready");
+        }
+        if ("IntersectionObserver" in window) {
+          var obs = new IntersectionObserver(function(entries) {
+            for (var i = 0; i < entries.length; i++) {
+              if (entries[i].isIntersecting) {
+                entries[i].target.classList.add("is-visible");
+                var innerC = entries[i].target.querySelectorAll("[data-target]");
+                for (var c = 0; c < innerC.length; c++) animateCounter(innerC[c]);
+                obs.unobserve(entries[i].target);
+              }
+            }
+          }, { threshold: 0.08 });
+          for (var j = 0; j < reveals.length; j++) obs.observe(reveals[j]);
+        } else {
+          for (var k = 0; k < reveals.length; k++) reveals[k].classList.add("is-visible");
+          for (var m = 0; m < counters.length; m++) animateCounter(counters[m]);
+        }
+      } catch (e) {}
+    }
+
+    function initStreakAndScore() {
+      try {
+        aiScore = Number(localStorage.getItem("aeterna_score_v2") || "0") || 0;
+        addAiScore(0);
+        var today = getISTDateParts(new Date()).ymd;
+        var last = localStorage.getItem("aeterna_streak_day_v2") || "";
+        var st = Number(localStorage.getItem("aeterna_streak_v2") || "1") || 1;
+        if (last && last !== today) st += 1;
+        localStorage.setItem("aeterna_streak_day_v2", today);
+        localStorage.setItem("aeterna_streak_v2", String(st));
+        document.getElementById("streakBadge").textContent = "Day " + st + " Streak";
+      } catch (e) {}
+    }
+
+    var comingSoonShown = false;
+    function openComingSoonModal() {
+      if (comingSoonShown || !currentUser) return;
+      comingSoonShown = true;
+      document.getElementById("comingSoonModal").classList.add("open");
+    }
+    function closeComingSoonModal() { closeModalById("comingSoonModal"); }
+
+    window.addEventListener("DOMContentLoaded", function() {
+      try {
+        initTheme();
+        updateClocks();
+        setInterval(updateClocks, 1000);
+        var p = getISTDateParts(new Date());
+        document.getElementById("footerLastUpdated").textContent = "Last Updated: " + p.fullDate + " · " + p.time + " IST";
+
+        var tabs = document.querySelectorAll("#toolsTabBar .tab-btn");
+        for (var i = 0; i < tabs.length; i++) {
+          tabs[i].addEventListener("click", function() { selectToolTab(this.getAttribute("data-tab")); });
+        }
+
+        // Pre-populate tools output without consuming trials
+        runTool1(); runTool2(); runTool3(); runTool4(); runTool5();
+        runTool6(); runTool7(); runTool8(); runTool9();
+        initToolsCarousel();
+        initProjectsCarousel();
+        renderCompleteProjects();
+        renderMeetingsTable();
+        renderTasksTable();
+        renderPricingCards();
+        renderFaqList();
+        initStreakAndScore();
+
+        var mins = 0;
+        setInterval(function() { mins++; document.getElementById("sessionTimeLabel").textContent = mins + "m"; }, 60000);
+
+        startIntroOrSkip();
+      } catch (e) {}
+    });
+  </script>
+</body>
+</html>
